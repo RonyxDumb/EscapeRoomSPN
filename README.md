@@ -13,16 +13,27 @@
 
 ## How to play
 
-1. Open the link and tap **Start!** (you can type a team name).
+**One phone per group.** The phones are not connected: each group follows its own route.
+
+1. Open the link, tap **Start** and write your **group name**.
 2. Read the **clue** and walk to the monument. The phone's **GPS** unlocks *We have arrived* when you are close (150 m).
-3. Read the **explanation** to your group and answer the **question**:
-   right at the first try = **100 points**, −25 for every wrong try.
-4. When you finish all stages, or the **time is up**, you get your **result**.
+3. Read the **explanation** to your group, choose an answer and tap **Check answer**.
+4. At the end you get your **result**: tap **Send on WhatsApp** (or **Save image**) and post it in the class group. The teacher announces the winners.
 
-No accounts, no internet setup: everything stays on your phone. If you close the page, the game continues where you left it.
+### Scoring – answering well matters most
 
-- 🗺️ Map with **streets and street names** (dark, light or satellite) and a **Directions** button (Google Maps, walking).
+| Right answer at… | Points |
+|---|---|
+| 1st try | **100** |
+| 2nd try | 40 |
+| later | 0 |
+
+Guessing does not pay: take your time and talk with your group. **Same points? The fastest group wins** (the time is on the result image). Time limit: 60 minutes (`durationMinutes` in the data file).
+
+- 🗺️ Map with **streets and street names** (standard, OpenStreetMap or satellite) and a **Directions** button (Google Maps, walking).
 - 🧪 **Demo** button on the map: try the game at school without walking (*Go to stage*).
+- 🌗 iPhone-style design, light and dark mode, animations.
+- 💾 Progress is saved on the phone: if you close the page, the game continues where you left it.
 - 🇬🇧 The whole game is in **English**.
 
 ## Install it as an app
