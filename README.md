@@ -16,7 +16,7 @@
 **One phone per group.** The phones are not connected: each group follows its own route.
 
 1. Open the link, tap **Start** and write your **group name**.
-2. Read the **clue** and walk to the monument. The phone's **GPS** unlocks *We have arrived* when you are close (150 m).
+2. Read the **clue** and walk to the monument. The phone's **GPS** unlocks *We have arrived* when you are close (about 80 m).
 3. Read the **explanation** to your group, choose an answer and tap **Check answer**.
 4. At the end you get your **result**: tap **Send on WhatsApp** (or **Save image**) and post it in the class group. The teacher announces the winners.
 
@@ -28,13 +28,19 @@
 | 2nd try | 40 |
 | later | 0 |
 
-Guessing does not pay: take your time and talk with your group. **Same points? The fastest group wins** (the time is on the result image). Time limit: 60 minutes (`durationMinutes` in the data file).
+Guessing does not pay: take your time and talk with your group. **Same points? The fastest group wins** (the time is on the result image). Time limit: 90 minutes (`durationMinutes` in the data file).
 
 - 🗺️ **OpenStreetMap** street map (no API key), zoomed in at street level on you and the next stage, plus a **Directions** button (Google Maps, walking).
 - 🧪 **Demo** button on the map: try the game at school without walking (*Go to stage*).
 - 🌗 iPhone-style design, light and dark mode, animations.
 - 💾 Progress is saved on the phone: if you close the page, the game continues where you left it.
 - 🇬🇧 The whole game is in **English**.
+
+## The route in Lucera (about 2.5 km)
+
+1. Roman Amphitheatre (Viale Augusto) → 2. Fiorelli Civic Museum (Via De Nicastri) → 3. Cathedral (Piazza Duomo) → 4. Porta Troia (Piazza del Popolo) → 5. Basilica of Saint Francis (Piazza Tribunali) → 6. Swabian-Angevin Fortress.
+
+> Before the game, a teacher should walk the route once with Demo **off** to check that every stage unlocks.
 
 ## Install it as an app
 
@@ -45,8 +51,8 @@ Guessing does not pay: take your time and talk with your group. **Same points? T
 
 Edit [`data/monuments.json`](data/monuments.json) (on GitHub: open the file → ✏️ → *Commit changes*).
 
-- `durationMinutes` – game time (default 60)
-- `arriveMeters` – how close you must be to a stage (default 150)
+- `durationMinutes` – game time (now 90)
+- `arriveMeters` – how close you must be to a stage (default 80 m; a stage can have its own `"radius"`, e.g. 220 for the big fortress)
 - `stages` – the list of monuments, in order:
 
 ```jsonc

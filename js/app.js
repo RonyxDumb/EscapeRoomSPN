@@ -314,8 +314,8 @@ function updDist() {
  const el = $('#dist'); if (!el) return; const i = stageIdx(); if (i >= STAGES.length) return;
  const p = curPos(), b = $('#arrBtn'), nt = $('#arrNote');
  if (!p) { el.textContent = '–'; b.disabled = !ui.demo; nt.textContent = ui.demo ? '' : 'Waiting for your location… (Demo on the map lets you try without walking.)'; return; }
- const d = hav(p, STAGES[i].ll); el.textContent = fmtDist(d);
- const ok = ui.demo || d <= ARRIVE_M; b.disabled = !ok; nt.textContent = ok ? '' : `Get closer than ${ARRIVE_M} m to unlock the stage.`;
+ const d = hav(p, STAGES[i].ll), R = STAGES[i].r || ARRIVE_M; el.textContent = fmtDist(d);
+ const ok = ui.demo || d <= R; b.disabled = !ok; nt.textContent = ok ? '' : `Get closer than ${R} m to unlock the stage.`;
 }
 
 /* ---------- Actions ---------- */
