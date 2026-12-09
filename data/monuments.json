@@ -1,0 +1,54 @@
+{
+  "title": "Escape Room Erasmus – Apulia monuments",
+  "arriveMeters": 150,
+  "stages": [
+    {
+      "id": "castel",
+      "city": "Andria",
+      "lat": 41.0848,
+      "lng": 16.2711,
+      "name": "Castel del Monte",
+      "hint": "A stone crown on the hill: eight sides, eight towers.",
+      "info": "Built around 1240 for Emperor Frederick II of Swabia, it has an octagonal plan with eight towers, which are octagonal too. It has been a UNESCO World Heritage Site since 1996.",
+      "question": "What shape is the plan of Castel del Monte?",
+      "options": ["Square", "Octagonal", "Circular"],
+      "answer": 1
+    },
+    {
+      "id": "trani",
+      "city": "Trani",
+      "lat": 41.2780,
+      "lng": 16.4154,
+      "name": "Trani Cathedral",
+      "hint": "A church of pale stone with its feet in the sea.",
+      "info": "Standing right on the seafront, it is a masterpiece of Apulian Romanesque architecture. Construction began at the end of the 11th century and it is dedicated to Saint Nicholas the Pilgrim.",
+      "question": "Which saint is Trani Cathedral dedicated to?",
+      "options": ["Saint Nicholas the Pilgrim", "Saint Michael the Archangel", "Saint Severus"],
+      "answer": 0
+    },
+    {
+      "id": "bari",
+      "city": "Bari",
+      "lat": 41.1283,
+      "lng": 16.8708,
+      "name": "Basilica of Saint Nicholas",
+      "hint": "Here rest the relics that arrived by sea in 1087.",
+      "info": "Built from 1087 to house the relics of Saint Nicholas, brought to Bari by local sailors. It is one of the first great examples of Romanesque architecture in Apulia and a destination for both Catholic and Orthodox pilgrims.",
+      "question": "Which city did the body of Saint Nicholas come from when it was taken to Bari in 1087?",
+      "options": ["Myra (today in Turkey)", "Athens", "Jerusalem"],
+      "answer": 0
+    },
+    {
+      "id": "lucera",
+      "city": "Lucera",
+      "lat": 41.5118,
+      "lng": 15.3290,
+      "name": "Swabian-Angevin Fortress",
+      "hint": "Huge walls on a hill, where an emperor welcomed the Saracens.",
+      "info": "An impressive fortress on the hill of Lucera. It was built by Charles I of Anjou from 1269; in Lucera, Frederick II had settled a large Saracen community.",
+      "question": "Which ruler had the Lucera fortress built from 1269?",
+      "options": ["Charles I of Anjou", "Frederick II", "Ferdinand of Aragon"],
+      "answer": 0
+    }
+  ]
+}
