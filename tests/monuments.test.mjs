@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { parseMonuments } from '../js/monuments.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/monuments.json', import.meta.url)));
-const { stages, arrive } = parseMonuments(raw);
+const { stages, arrive, minutes } = parseMonuments(raw);
+assert.ok(minutes > 0);
 assert.ok(stages.length >= 1);
 assert.equal(arrive, raw.arriveMeters ?? 150);
 for (const s of stages) {

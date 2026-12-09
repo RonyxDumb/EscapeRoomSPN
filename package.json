@@ -2,19 +2,11 @@
   "name": "escape-room-erasmus",
   "private": true,
   "type": "module",
-  "description": "Timed monument hunt – Erasmus+ project, ITES A. Fraccacreta (static site + Firebase)",
+  "description": "Timed monument hunt – Erasmus+ project, ITES A. Fraccacreta (static site, single phone)",
   "scripts": {
-    "serve": "npx http-server -p 5173 -c-1 .",
+    "serve": "python3 -m http.server 5173",
     "test:data": "node tests/monuments.test.mjs",
-    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-escaperoom \"node tests/rules.test.mjs\"",
-    "test:e2e": "firebase emulators:exec --only firestore,auth --project demo-escaperoom \"node tests/e2e.test.mjs\"",
-    "test": "npm run test:data && npm run test:rules && npm run test:e2e",
-    "build:firebase": "esbuild tools/firebase-entry.js --bundle --format=esm --minify --legal-comments=eof --outfile=js/vendor/firebase.js"
-  },
-  "devDependencies": {
-    "@firebase/rules-unit-testing": "^5.0.0",
-    "esbuild": "^0.25.12",
-    "firebase": "12.19.0",
-    "firebase-tools": "^15.0.0"
+    "test:e2e": "node tests/e2e.test.mjs",
+    "test": "npm run test:data && npm run test:e2e"
   }
 }

@@ -13,5 +13,6 @@ export function parseMonuments(j) {
   if (!Number.isInteger(s.answer) || s.answer < 0 || s.answer >= s.options.length) throw new Error(`${where}: "answer" must be the index (0, 1, 2…) of the right option`);
   return { id: s.id, ll: [s.lat, s.lng], c: s.city, n: s.name, h: s.hint, i: s.info, q: s.question, o: s.options.map(String), a: s.answer };
  });
- return { stages, arrive: Number.isFinite(j.arriveMeters) && j.arriveMeters > 0 ? j.arriveMeters : 150 };
+ const ok = v => Number.isFinite(v) && v > 0;
+ return { stages, arrive: ok(j.arriveMeters) ? j.arriveMeters : 150, minutes: ok(j.durationMinutes) ? Math.min(j.durationMinutes, 600) : 60 };
 }
