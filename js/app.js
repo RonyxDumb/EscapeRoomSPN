@@ -19,7 +19,6 @@ const fmtDist = m => m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1) + '
 const fmtTime = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(x).padStart(2, '0'); };
 function hav(a, b) { const R = 6371000, r = x => x * Math.PI / 180, dLa = r(b[0] - a[0]), dLo = r(b[1] - a[1]); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } };
-const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 
 /* ---------- Game state (saved on this phone) ---------- */
 let G = null; // { team, startAt, endAt, done:{id:{w,pts}}, wo:{id:[i]}, arrived:{id:true}, finishedAt }
@@ -41,7 +40,7 @@ function newGame(team) {
 /* ---------- Screens ---------- */
 function show(s) {
  const go = () => { ui.screen = s; render(); };
- if (document.startViewTransition && ui.screen !== s && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go();
+ if (document.startViewTransition && ui.screen !== s && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const vt = document.startViewTransition(go); vt.ready.catch(() => { }); vt.finished.catch(() => { }); vt.updateCallbackDone.catch(() => { }); } else go();
 }
 function render() {
  const A = $('#app');
@@ -178,11 +177,11 @@ let map = null, meM = null, accC = null, stM = {}, watchId = null, myPos = null,
 const icoMap = '<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';
 const icoPin = '<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 function mountGame() {
- destroyMap(); lastPts = -1;
+ destroyMap(); lastPts = -1; lastStage = -1;
  $('#app').innerHTML = `<div class="gm view-${ui.view}" id="gm">
   <header class="top"><div class="brand"><img src="${LOGO}" alt=""><div><b>${esc(G.team)}</b><small id="hS"></small></div></div><div class="pill" id="tm">00:00</div><div class="pill pts" id="pts">0</div></header>
   <main class="main"><section class="pane pmap" id="pMap"><div id="map"></div>
-    <div class="mapbar"><span class="chip" id="gpsChip"></span><button class="chip" data-act="center">◎ Me</button><a class="chip" id="dirBtn" target="_blank" rel="noopener">↗ Directions</a><button class="chip" data-act="demo" id="demoBtn">Demo</button><button class="chip" data-act="goStage" id="goBtn">📍 Go to stage</button></div></section>
+    <div class="mapbar"><span class="chip" id="gpsChip"></span><button class="chip" data-act="center">◎ Me</button><button class="chip" data-act="focus">🎯 Stage</button><a class="chip" id="dirBtn" target="_blank" rel="noopener">↗ Directions</a><button class="chip" data-act="demo" id="demoBtn">Demo</button><button class="chip" data-act="goStage" id="goBtn">📍 Go to stage</button></div></section>
    <div class="side"><section class="pane pstage" id="pStage"></section></div></main>
   <nav class="nav"><button data-act="tab" data-v="stage">${icoPin}Stage</button><button data-act="tab" data-v="map">${icoMap}Map</button></nav></div>`;
  initMap(); startGps(); updateGame(); tick();
@@ -194,6 +193,7 @@ function updateGame() {
  el.textContent = p + ' pts'; if (lastPts >= 0 && p !== lastPts) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } lastPts = p;
  $('#hS').textContent = `Stage ${Math.min(stageIdx() + 1, STAGES.length)} of ${STAGES.length}`;
  renderStage(); updateMap(); updMapBar(); updDist();
+ const si = stageIdx(); if (si !== lastStage) { if (lastStage >= 0) focus(); lastStage = si; }
 }
 function renderStage() {
  const el = $('#pStage'), idx = stageIdx(), n = STAGES.length; if (!el) return;
@@ -250,27 +250,25 @@ function initMap() {
  const box = $('#map'); if (!box) return;
  if (!(window.L && window.L.map)) { box.innerHTML = '<div class="mapfail"><div>Map not loaded.<br><br><button class="btn" data-act="retryMap">Retry</button></div></div>'; return; }
  L_ = window.L;
- map = L_.map('map', { zoomControl: false }).setView([41.2, 16.2], 8);
- const osmA = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', cartoA = osmA + ' &copy; <a href="https://carto.com/attributions">CARTO</a>';
- const std = L_.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark() ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`, { subdomains: 'abcd', maxZoom: 20, attribution: cartoA });
- const osm = L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: osmA });
- const ES = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
- const sat = L_.layerGroup([
-  L_.tileLayer(ES + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri' }),
-  L_.tileLayer(ES + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }),
-  L_.tileLayer(ES + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 })
- ]);
- const byKey = { std, osm, sat };
- (byKey[localStorage.getItem('erg_layer2')] || std).addTo(map);
- L_.control.layers({ 'Streets': std, 'OpenStreetMap': osm, 'Satellite + streets': sat }, null, { position: 'bottomright' }).addTo(map);
+ map = L_.map('map', { zoomControl: false, maxZoom: 19 });
+ // OpenStreetMap only: free, no API key, light map with all the small streets and their names
+ L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
  L_.control.zoom({ position: 'bottomleft' }).addTo(map);
- map.on('baselayerchange', e => { const k = Object.keys(byKey).find(k => byKey[k] === e.layer); if (k) localStorage.setItem('erg_layer2', k); });
- let terr = 0; std.on('tileerror', () => { if (++terr === 6 && map.hasLayer(std)) { map.removeLayer(std); osm.addTo(map); } });
- L_.polyline(STAGES.map(s => s.ll), { color: '#007aff', weight: 3, opacity: .35, dashArray: '6 10' }).addTo(map);
  stM = {}; STAGES.forEach((s, i) => { const m = L_.marker(s.ll, { icon: pinIcon(i + 1, 'p-lock') }).addTo(map); m.bindTooltip(esc(s.n), { direction: 'top', offset: [0, -18] }); m._k = ''; stM[s.id] = m; });
- const fit = () => { if (!map) return; map.invalidateSize(); map.fitBounds(L_.latLngBounds(STAGES.map(s => s.ll)), { padding: [60, 60], maxZoom: 16, animate: false }); };
- fit(); setTimeout(fit, 300);
+ focus(false); setTimeout(() => focus(false), 300);
  updateMap(); const p = curPos(); if (p) drawMe(p, 30);
+}
+// Street-level camera: show me + the current stage (zoom 16–18), so you can see which little streets to take.
+const NEAR = 3000; // m: farther than this, just show the stage
+let needFocus = false, lastStage = -1;
+function focus(anim = true) {
+ if (!map) return;
+ if (!map.getContainer().offsetWidth) { needFocus = true; return; } // map tab hidden: do it when shown
+ needFocus = false; map.invalidateSize();
+ const i = stageIdx(); if (i >= STAGES.length) return;
+ const st = STAGES[i].ll, p = curPos(), o = { animate: anim, duration: .9 };
+ if (p && hav(p, st) < NEAR) map.flyToBounds(L_.latLngBounds([p, st]), { padding: [70, 70], maxZoom: 18, ...o });
+ else map.flyTo(st, 17, o);
 }
 function destroyMap() { if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; } if (map) { map.stop(); map.remove(); map = null; } meM = null; accC = null; toStage = null; stM = {}; firstFix = true; }
 function updateMap() {
@@ -299,7 +297,7 @@ function startGps() {
   const n = Date.now(); if (n - lastGps < 2500) return; lastGps = n;
   const ll = [p.coords.latitude, p.coords.longitude]; const moved = !myPos || hav(myPos, ll) > 4; myPos = ll; ui.gps = 'ok';
   if (moved) { if (!(ui.demo && simPos)) drawMe(ll, p.coords.accuracy); updDist(); }
-  if (firstFix && map) { firstFix = false; if (Math.min(...STAGES.map(s => hav(ll, s.ll))) < 150000) map.fitBounds(L_.latLngBounds(STAGES.map(s => s.ll).concat([ll])), { padding: [60, 60] }); }
+  if (firstFix && map) { firstFix = false; focus(); }
   updMapBar();
  }, () => { ui.gps = 'err'; updMapBar(); }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 20000 });
 }
@@ -329,16 +327,17 @@ function act(a, el) {
   case 'resume': show('game'); break;
   case 'result': show('result'); break;
   case 'quit': if (confirm('End the game now? Your result will be final.')) { G.finishedAt = Date.now(); save(); show('result'); } break;
-  case 'tab': ui.view = el.dataset.v; $('#gm').className = 'gm view-' + ui.view; if (map) { if (ui.view === 'map') setTimeout(() => map.invalidateSize(), 60); else map.stop(); } break;
+  case 'tab': ui.view = el.dataset.v; $('#gm').className = 'gm view-' + ui.view; if (map) { if (ui.view === 'map') setTimeout(() => { map.invalidateSize(); if (needFocus) focus(false); }, 60); else map.stop(); } break;
   case 'arrived': { const st = STAGES[stageIdx()]; if (st) { G.arrived[st.id] = true; save(); buzz(30); updateGame(); } break; }
   case 'pick': { ui.sel = parseInt(el.dataset.o); document.querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', b === el)); $('#checkBtn').disabled = false; buzz(10); break; }
   case 'check': check(); break;
   case 'share': share().catch(e => { console.warn(e); toast('Could not share – use “Save image”', 'bad'); }); break;
   case 'saveImg': saveImg().catch(e => console.warn(e)); break;
   case 'demo': ui.demo = !ui.demo; if (!ui.demo && meM && myPos) drawMe(myPos); updMapBar(); updDist(); updLine(); break;
-  case 'goStage': { const i = stageIdx(); if (i >= STAGES.length) break; simPos = STAGES[i].ll.slice(); drawMe(simPos, 20); if (map) map.setView(simPos, 17); updDist(); break; }
+  case 'goStage': { const i = stageIdx(); if (i >= STAGES.length) break; simPos = STAGES[i].ll.slice(); drawMe(simPos, 20); if (map) map.setView(simPos, 18); updDist(); break; }
   case 'retryMap': initMap(); break;
-  case 'center': { const p = curPos(); if (map && p) map.flyTo(p, 17, { duration: .8 }); break; }
+  case 'center': { const p = curPos(); if (map && p) map.flyTo(p, 18, { duration: .8 }); break; }
+  case 'focus': focus(); break;
  }
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b.dataset.act, b); });

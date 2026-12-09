@@ -1,6 +1,6 @@
 // Service worker: makes the game installable and lets the app shell open offline.
 // Bump VERSION whenever you publish changes, so phones download the new files.
-const VERSION = 'erg-v3';
+const VERSION = 'erg-v4';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/monuments.js', 'js/vendor/leaflet/leaflet.js', 'js/vendor/leaflet/leaflet.css',

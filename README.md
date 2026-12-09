@@ -30,7 +30,7 @@
 
 Guessing does not pay: take your time and talk with your group. **Same points? The fastest group wins** (the time is on the result image). Time limit: 60 minutes (`durationMinutes` in the data file).
 
-- 🗺️ Map with **streets and street names** (standard, OpenStreetMap or satellite) and a **Directions** button (Google Maps, walking).
+- 🗺️ **OpenStreetMap** street map (no API key), zoomed in at street level on you and the next stage, plus a **Directions** button (Google Maps, walking).
 - 🧪 **Demo** button on the map: try the game at school without walking (*Go to stage*).
 - 🌗 iPhone-style design, light and dark mode, animations.
 - 💾 Progress is saved on the phone: if you close the page, the game continues where you left it.
@@ -84,4 +84,4 @@ npm test        # checks the data file + plays a full game in a headless browser
 <p align="center">
   <img src="assets/eu-cofunded.jpg" alt="Co-funded by the European Union" width="320">
 </p>
-<p align="center"><sub>Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.<br>Map data © OpenStreetMap contributors, © CARTO, © Esri.</sub></p>
+<p align="center"><sub>Co-funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.<br>Map data © OpenStreetMap contributors.</sub></p>

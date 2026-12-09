@@ -28,7 +28,7 @@ try {
     await p.waitForSelector('#arrBtn');
     assert.ok(await p.isDisabled('#arrBtn')); await p.waitForTimeout(600); await shot('3-stage');
     await p.click('nav >> text=Map'); await p.click('#demoBtn');
-    assert.equal(await p.locator('.leaflet-control-layers').count(), 1);
+    assert.equal(await p.locator('.leaflet-control-layers').count(), 0); assert.ok(await p.evaluate(() => [...document.querySelectorAll('.leaflet-tile')].every(t => t.src.startsWith('https://tile.openstreetmap.org/'))));
     for (const [i, s] of data.stages.entries()) {
       await p.click('nav >> text=Map'); await p.click('#goBtn');
       await p.click('nav >> text=Stage'); await p.click('#arrBtn');
