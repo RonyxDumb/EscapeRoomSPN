@@ -183,3 +183,13 @@ code{font:13px ui-monospace,Menlo,monospace;background:var(--fill);padding:2px 6
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--fill2);border-top-color:var(--blue);animation:rot .9s linear infinite;margin:0 auto 12px}
 @keyframes rot{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* segmented control (Text | Question) */
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px}
+.seg button{flex:1;border:0;background:none;border-radius:8px;padding:8px 6px;font-size:14px;font-weight:600;color:var(--label);cursor:pointer;transition:background .25s var(--ease),box-shadow .25s}
+.seg button.on{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+/* reading text */
+.read{gap:12px}
+.read p{font-size:17px;line-height:1.5}
+.read h4{margin:8px 0 -4px;font-size:15px;font-weight:700;color:var(--blue);letter-spacing:-.01em}
+.ok-box small{display:block;margin-top:6px;color:var(--label2);font-size:14px}

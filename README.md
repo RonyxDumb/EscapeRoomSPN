@@ -17,7 +17,7 @@
 
 1. Open the link, tap **Start** and write your **group name**.
 2. Read the **clue** and walk to the monument. The phone's **GPS** unlocks *We have arrived* when you are close (about 80 m).
-3. Read the **explanation** to your group, choose an answer and tap **Check answer**.
+3. Read the **text** of the stage together (all the answers are in it – split it so everyone looks for one answer), then answer the **questions** one by one with **Check answer**.
 4. At the end you get your **result**: tap **Send on WhatsApp** (or **Save image**) and post it in the class group. The teacher announces the winners.
 
 ### Scoring – answering well matters most
@@ -28,7 +28,7 @@
 | 2nd try | 40 |
 | later | 0 |
 
-Guessing does not pay: take your time and talk with your group. **Same points? The fastest group wins** (the time is on the result image). Time limit: 90 minutes (`durationMinutes` in the data file).
+Guessing does not pay: take your time and talk with your group. **Same points? The fastest group wins** (the time is on the result image). Time limit: 120 minutes (`durationMinutes` in the data file).
 
 - 🗺️ **OpenStreetMap** street map (no API key), zoomed in at street level on you and the next stage, plus a **Directions** button (Google Maps, walking).
 - 🧪 **Demo** button on the map: try the game at school without walking (*Go to stage*).
@@ -36,9 +36,15 @@ Guessing does not pay: take your time and talk with your group. **Same points? T
 - 💾 Progress is saved on the phone: if you close the page, the game continues where you left it.
 - 🇬🇧 The whole game is in **English**.
 
-## The route in Lucera (about 2.5 km)
+## The route in Lucera (about 2 km) – 5 stages, 20 questions
 
-1. Roman Amphitheatre (Viale Augusto) → 2. Fiorelli Civic Museum (Via De Nicastri) → 3. Cathedral (Piazza Duomo) → 4. Porta Troia (Piazza del Popolo) → 5. Basilica of Saint Francis (Piazza Tribunali) → 6. Swabian-Angevin Fortress.
+1. **Lucera's History** – read at the start, no walking (5 questions)
+2. **Roman Amphitheatre** – Viale Augusto (4)
+3. **Lucera's Cathedral** – Piazza Duomo (4)
+4. **Saint Francis' Church** – Piazza Tribunali (3)
+5. **Lucera's Castle** – the fortress on Albano Hill (4)
+
+The reading texts for the groups, **without questions and answer keys**, are in [`texts/`](texts/) (Word files) – you can print them or share them with the groups.
 
 > Before the game, a teacher should walk the route once with Demo **off** to check that every stage unlocks.
 
@@ -51,21 +57,25 @@ Guessing does not pay: take your time and talk with your group. **Same points? T
 
 Edit [`data/monuments.json`](data/monuments.json) (on GitHub: open the file → ✏️ → *Commit changes*).
 
-- `durationMinutes` – game time (now 90)
+- `durationMinutes` – game time (now 120)
 - `arriveMeters` – how close you must be to a stage (default 80 m; a stage can have its own `"radius"`, e.g. 220 for the big fortress)
-- `stages` – the list of monuments, in order:
+- `stages` – the list of stages, in order:
 
 ```jsonc
 {
-  "id": "castel",                      // short unique name, no spaces
-  "city": "Andria",
-  "lat": 41.0848, "lng": 16.2711,      // from Google Maps: long press on the place → copy the numbers
-  "name": "Castel del Monte",
-  "hint": "A stone crown on the hill…",
-  "info": "Built around 1240…",        // read aloud to the group
-  "question": "What shape is the plan of Castel del Monte?",
-  "options": ["Square", "Octagonal", "Circular"],
-  "answer": 1                          // position of the right option: 0 = first, 1 = second…
+  "id": "cathedral",                   // short unique name, no spaces
+  "city": "Lucera",
+  "lat": 41.50803, "lng": 15.335,      // from Google Maps: long press on the place → copy the numbers
+                                       // (no lat/lng = a stage you do without walking, like "History")
+  "name": "Lucera's Cathedral",
+  "hint": "Walk into the old town…",   // clue to find the place
+  "text": ["## Site and dedication",   // reading text: one paragraph per line, "## " = heading
+           "The church is located…"],
+  "questions": [
+    { "question": "Why is the cathedral also known as Santa Maria della Vittoria?",
+      "options": ["…", "…", "…", "…"],
+      "answer": 1 }                    // position of the right option: 0 = first, 1 = second…
+  ]
 }
 ```
 

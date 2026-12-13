@@ -1,81 +1,341 @@
 {
   "title": "Escape Room Erasmus – Lucera",
-  "durationMinutes": 90,
+  "durationMinutes": 120,
   "arriveMeters": 80,
   "stages": [
     {
-      "id": "anfiteatro",
+      "id": "history",
+      "city": "Lucera",
+      "name": "Lucera's History",
+      "hint": "Before you set off: read the story of the town together. No walking needed for this stage.",
+      "text": [
+        "Located in the Tavoliere Plains, near the foot of Daunian Mountains, Lucera was the capital of Province of Capitanata and the County of Molise from 1579 until 1806.",
+        "## Ancient era and early Middle Ages",
+        "Lucera is located in the territory of the ancient tribe of the Daunii. Archeological excavations show the presence of a Bronze Age village inside the city boundaries. Lucera was probably named after either Lucius, a mythical Daunian king, or a temple dedicated to the goddess Lux Cereris. A third possibility is that the city was founded and named by the Etruscans, in which case the name probably means Holy Wood (luc = \"wood\", eri = \"holy\").",
+        "## Roman Era",
+        "In 321 BC, the Roman army was deceived into thinking Lucera was under siege by the Samnites. While going to help their allies, the army walked into an ambush and were defeated at the famous Battle of the Caudine Forks. The Samnites occupied Lucera but were thrown out after a revolt. The city sought Roman protection and in 320 BC was granted the status of Colonia Togata, which meant it was ruled by the Roman Senate. In order to strengthen the ties between the two cities, 2,500 Romans moved to Lucera. From then on, Lucera was known as a loyal supporter of Rome.",
+        "After the civil war between Octavian and Mark Anthony, Octavian settled many veteran soldiers on the lands of the city. This helped Lucera recover quickly and marked an era of renewed prosperity. Many of the surviving Roman landmarks date back to this Augustan period, among them the Luceran amphitheatre.",
+        "## Early Middle Ages & Byzantine/Lombard Shifts",
+        "With the fall of the Western Roman Empire the city of Lucera entered into a state of decline. In 663 AD, it was captured from the Lombards and destroyed by the Eastern Roman Emperor Constans II. A year later in 664 AD, the town was sacked by the Byzantine Empire to ward off Muslim expansion into southern Italy.",
+        "## Frederick II & Lucera Saracenorum (1220s–1300)",
+        "In the 13th century the city was the scene of a geopolitical, cultural and religious experiment unique throughout medieval Europe. For about eighty years, Lucera was effectively an Islamic city, a Muslim enclave protected by Swabian rulers in the middle of a Christian continent.",
+        "A story of tolerance, strategy, and power that deserves to be rediscovered.",
+        "## The Great Deportation: When Frederick II Looked South",
+        "It all began around 1220 at the hands of Frederick II of Swabia, the Stupor Mundi. At the time, Sicily was shaken by a fierce rebellion by local Islamic communities against Christian rule. In a great strategist’s move, the emperor decided to resolve the conflict by eradicating the problem at its root and, at the same time, securing a powerful ally.",
+        "Frederick II decided to move tens of thousands of Sicilian Muslims (estimated between 15,000 and 20,000) to northern Puglia, electing Lucera as their capital. What had been a rocky Roman city quickly transformed into a vibrant Christian-Islamic Medina, renamed Lugêrah in Arabic.",
+        "## A multicultural capital: how life was in Lucera",
+        "The settlement of Lucera was not a ghetto of inmates, but a flourishing and autonomous city, intelligently integrated into the structure of the Kingdom of Sicily-",
+        "The King’s chosen guard: The Muslims of Lucera enjoyed relative freedom of worship in exchange for absolute loyalty to the crown. Lucera’s Saracen archery infantry represented the personal bodyguard and spearhead of the army of Frederick II first, and then of his son Manfred.",
+        "Economy and workers: The community was dedicated to specialized agriculture (especially wheat cultivation), crafts and trade. Royal workshops operated within the city, producing fabrics and artefacts of great value.",
+        "Culture and architecture: Mosques, minarets, and neighborhoods organized according to the canons of Islamic civilization arose in Lucera, governed by local leaders called qā’ids (leaders or magistrates), while the administration maintained diplomatic contacts with the Arab world of the Mediterranean.",
+        "## The Sunset and the Tragic End (1300)",
+        "This extraordinary experiment in coexistence and tolerance (however dictated by political and military calculations), however, had a strong enemy: the Church of Rome and the subsequent Christian rulers.",
+        "With the fall of the Swabians and the arrival of the Angevin dynasty on the throne of Naples, pressure from the Papacy to erase this “anomaly” in the heart of Christianity became unsustainable. In 1300, by order of Charles II of Anjou, the colony was ruthlessly dismantled.",
+        "The siege was fierce: the city was captured, mosques destroyed or converted into churches (such as the base of the future Cathedral), and the Muslim population was largely slaughtered or sold into slavery. To erase all memory, Charles of Anjou ordered the center to be renamed Civitas Sanctae Mariae.",
+        "## Lucera’s legacy today",
+        "Today, signs of that extraordinary Islamic parenthesis survive in the name of the fortress (the magnificent Swabian-Angevin Castle overlooking the hill) and in the archaeological finds preserved in museums, which testify to a past in which Puglia was the most advanced bridge in Europe between the West and the Arab world.",
+        "## Angevin Conquest & Fall of the Colony (1266–1300)",
+        "Angevin takeover: After Manfred's defeat at the Battle of Benevento (1266), Charles I of Anjou besieged Lucera, forcing its surrender in 1269. The Angevins expanded Frederick's palace into the massive Swabian-Angevin Fortress",
+        "1300 expulsion: Under papal pressure, Charles II of Anjou ordered the destruction of the Muslim colony in 1300. Many inhabitants were killed or enslaved, mosques were torn down or replaced, and Christian settlers (including Provençals and Burgundians) were brought in. The cathedral rose on the site of the main mosque.",
+        "## Early Modern to Modern Era",
+        "Capitanata capital: Lucera served for centuries as the administrative capital of Capitanata (and at times Molise), returning to that role in 1579 and holding it until Napoleonic reforms in 1806 shifted the provincial capital to Foggia.",
+        "Spiritual & civic life: Between 1681 and 1742, St. Francis Anthony Fasani (\"Padre Maestro\") lived and ministered in Lucera, becoming a beloved local figure.",
+        "19th–21st centuries: After 1806, Lucera remained an important judicial, cultural, and agricultural hub with noble palaces, a civic museum, and theaters. It escaped World War II bombing damage and later grew into a modern town known for its heritage, agriculture, and DOC wines."
+      ],
+      "questions": [
+        {
+          "question": "According to the text, what are the three possible origins of Lucera's name?",
+          "options": [
+            "A Roman general named Lucerius, a Greek trading post, or a Latin phrase meaning \"City of Light\"",
+            "A mythical Daunian king named Lucius, a temple to the goddess Lux Cereris, or an Etruscan phrase meaning \"Holy Wood\"",
+            "An Arabic word meaning \"Fortress on the Plain,\" a Lombard duke, or an ancient Bronze Age tribe",
+            "A Samnite commander, a Roman colony founded by Octavian, or the Daunian Mountains"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What led to Lucera being granted the status of Colonia Togata in 320 BC?",
+          "options": [
+            "Octavian settled his veteran soldiers there after defeating Mark Anthony",
+            "The city revolted against Samnite occupation and sought Roman protection following the Battle of the Caudine Forks",
+            "The Roman Senate rewarded Lucera for helping defeat Eastern Roman Emperor Constans II",
+            "2,500 Samnite settlers agreed to pledge loyalty to the Roman Republic"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Why did Emperor Frederick II relocate between 15,000 and 20,000 Sicilian Muslims to Lucera around 1220?",
+          "options": [
+            "To punish them by confining them inside a closed prison ghetto without religious rights",
+            "To resolve a fierce Islamic rebellion in Sicily while gaining loyal soldiers and personal bodyguards",
+            "To replace Christian settlers from Provence and Burgundy who had abandoned northern Puglia",
+            "To help rebuild the city immediately after it was sacked by the Byzantine Empire in 664 AD"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What happened to Lucera in 1300 under Charles II of Anjou?",
+          "options": [
+            "It was named the administrative capital of the Province of Capitanata and the County of Molise",
+            "It was peacefully handed over to Manfred following the Battle of Benevento",
+            "The Muslim colony was dismantled, mosques were destroyed or converted into churches, and the city was renamed Civitas Sanctae Mariae",
+            "St. Francis Anthony Fasani established a Christian-Islamic museum inside the Swabian-Angevin Castle"
+          ],
+          "answer": 2
+        },
+        {
+          "question": "What caused Lucera to lose its status as the capital of the Province of Capitanata in 1806?",
+          "options": [
+            "Severe bombing damage during military conflicts forced the government to relocate",
+            "Napoleonic reforms shifted the provincial capital to Foggia",
+            "A revolt by local nobility dissolved the Province of Capitanata",
+            "Charles I of Anjou moved the administrative center to Naples"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "amphitheatre",
       "city": "Lucera",
       "lat": 41.50845,
-      "lng": 15.34490,
+      "lng": 15.3449,
       "radius": 120,
       "name": "Roman Amphitheatre",
-      "hint": "Start where gladiators once fought: look for a big oval arena on the east side of town, along Viale Augusto.",
-      "info": "This is the Augustan Amphitheatre. It was built at the time of Emperor Augustus, in the late 1st century BC, and dedicated to him. For centuries it was buried under the fields, until it was found again in the 20th century. Thousands of people sat here to watch shows and gladiator fights.",
-      "question": "Which Roman emperor is this amphitheatre dedicated to?",
-      "options": ["Nero", "Augustus", "Hadrian"],
-      "answer": 1
+      "hint": "Look for a big oval arena on the eastern outskirts of the town, along Viale Augusto, where gladiators once fought.",
+      "text": [
+        "The Roman Amphitheatre of Lucera is a Roman-era amphitheatre located on the eastern outskirts of the city of Lucera, among the oldest in southern Italy and older than the Colosseum. Built in the 1st century in honor of Octavian Augustus, it could hold an estimated 16,000 to 18,000 spectators.",
+        "## History",
+        "Following the Roman conquest in 314 BCE, Luceria first became a Latin colony and later a municipium. Under Augustus it experienced its period of greatest splendor, which is also evident in the construction of numerous public buildings and the transformation of the urban layout. In the eastern part of the city, the Lucerian magistrate Marcus Vecilius Campus—duovir iure dicundo, praefectus fabrum, and tribunus militum—had a large amphitheatre built in a natural depression of the ground, at his own expense and on land he owned, in honor of Augustus and the colony of Lucera, as attested by the inscription on the architraves of the entrance portals.",
+        "The amphitheatre was probably damaged following the conquest of the city by Emperor Constans II in AD 663. After being abandoned, it was used as a stone quarry and gradually became buried.",
+        "On October 13, 1932, excavations brought to light the first significant remains of the Roman amphitheatre.",
+        "From 2006 to 2009, stepped seating (spalti gradonati) was built in the western curved section, providing a capacity of about one thousand seats so the amphitheatre could host musical, theatrical, and cultural events. Given the size of the amphitheatre, the tiered seating would merit being extended across the entire structure to restore a uniform layout and once again accommodate the 16,000–18,000 spectators who could watch performances in Roman times.",
+        "## Building Description",
+        "The amphitheatre could accommodate between 16,000 and 18,000 spectators; it has an elliptical plan and measures approximately 126.80 m × 94.5 m.",
+        "Access was provided by two portals framed by Ionic columns, placed along the major axis toward the city and toward Foggia. On the architrave of the portals, an inscription commemorates the construction of the amphitheatre by the local magistrate Marcus Vecilius Campus. Two additional entrances opened along the minor axis.",
+        "The arena measures 75.20 m × 43.20 m and is bordered by a drainage/water-collection channel and a podium in which four entrances to the arena open. Beneath the arena, a long service gallery is excavated, open to three pits (fosse), where rainwater from the collection channels also flowed. Near the amphitheatre stood the athletes' palestra (training ground), several public buildings, and an infirmary.",
+        "## Games",
+        "The structure hosted amphitheatre games, which included: fights between animals (venationes), the killing of convicts by wild animals or other types of executions (noxii), and gladiator combats (munera)."
+      ],
+      "questions": [
+        {
+          "question": "How did Marcus Vecilius Campus fund and position the construction of the amphitheatre?",
+          "options": [
+            "Using public funds from the Roman colony, built on elevated ground in the western outskirts",
+            "At his own expense and on his own land, built in a natural depression in the eastern part of the city",
+            "With imperial funding from Octavian Augustus, built atop the ruins of an earlier stone quarry",
+            "Through contributions from local gladiators and athletes, built next to the city infirmary"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Which event happened on October 13, 1932?",
+          "options": [
+            "Emperor Constans II conquered Lucera and damaged the amphitheatre",
+            "Stepped seating was completed in the western curved section for cultural events",
+            "Excavations uncovered the first significant remains of the Roman amphitheatre",
+            "Luceria transitioned from a Latin colony into a municipium"
+          ],
+          "answer": 2
+        },
+        {
+          "question": "According to the building description, how were the entrance portals along the major axis decorated and oriented?",
+          "options": [
+            "Framed by Ionic columns, facing toward the city and toward Foggia",
+            "Framed by stepped seating, facing north and south along the arena",
+            "Framed by three rainwater pits, facing toward the athletes' palestra",
+            "Framed by gladiatorial statues, facing the western curved section"
+          ],
+          "answer": 0
+        },
+        {
+          "question": "What does the term venationes refer to?",
+          "options": [
+            "Gladiator combats",
+            "The killing of convicts by wild animals or other executions",
+            "Fights between animals",
+            "Musical and theatrical performances"
+          ],
+          "answer": 2
+        }
+      ]
     },
     {
-      "id": "museo",
-      "city": "Lucera",
-      "lat": 41.50770,
-      "lng": 15.33640,
-      "name": "Fiorelli Civic Museum",
-      "hint": "Walk into the old town and find a palace in Via De Nicastri full of Roman treasures, named after a famous archaeologist.",
-      "info": "The civic museum opened in 1905 in Palazzo De Nicastri and was the first civic museum of the Capitanata area. It keeps mosaics, statues and objects from Lucera's Roman past. It is named after Giuseppe Fiorelli, the archaeologist who directed the excavations of an ancient Roman city destroyed by Mount Vesuvius.",
-      "question": "Giuseppe Fiorelli became famous for excavating which ancient city?",
-      "options": ["Rome", "Troy", "Pompeii"],
-      "answer": 2
-    },
-    {
-      "id": "cattedrale",
+      "id": "cathedral",
       "city": "Lucera",
       "lat": 41.50803,
-      "lng": 15.33500,
-      "name": "Lucera Cathedral",
-      "hint": "Very close: the biggest church of the old town, with its bell tower, stands in Piazza Duomo.",
-      "info": "The Cathedral of Santa Maria Assunta is a great example of Gothic architecture in Apulia. Its construction began in 1300, after the end of the Saracen colony that Frederick II had settled in Lucera. It was ordered by an Angevin king.",
-      "question": "Which king started building the cathedral in 1300?",
-      "options": ["Charles II of Anjou", "Frederick II", "Victor Emmanuel II"],
-      "answer": 0
-    },
-    {
-      "id": "portatroia",
-      "city": "Lucera",
-      "lat": 41.50578,
-      "lng": 15.33422,
-      "name": "Porta Troia",
-      "hint": "Go south to Piazza del Popolo: an old stone gate once let travellers in and out of the walled city.",
-      "info": "Porta Troia was part of the city walls built by the Angevin kings. Its name comes from the road that leads to the town of Troia. The other old gates of Lucera have disappeared: this is the only one still standing.",
-      "question": "How many of Lucera's old city gates are still standing today?",
-      "options": ["All of them", "Three", "Only this one"],
-      "answer": 2
+      "lng": 15.335,
+      "name": "Lucera's Cathedral",
+      "hint": "Walk into the old town: the biggest church, with its bell tower, stands in Piazza Duomo.",
+      "text": [
+        "Lucera’s Cathedral (Italian: Duomo di Lucera; Basilica cattedrale di Santa Maria Assunta di Lucera; also popularly Santa Maria della Vittoria) is the cathedral of Lucera, Apulia, Italy. The dedication is to the Assumption of the Virgin Mary, but it is also popularly known as Santa Maria della Vittoria from the statue of the Madonna kept there. It is the seat of the Bishop of Lucera-Troia (previously of the Bishops of Lucera) and is also a minor basilica. In its present form it originates mostly from the 14th century. It is one of the very few buildings in Apulia in which the Gothic architectural style of the medieval French rulers appears almost unaltered.",
+        "## Site and dedication",
+        "The church is located in the historical town centre of Lucera, on the Piazza del Duomo. The dedication, to the Assumption of the Blessed Virgin Mary, refers to a small gilded wooden statue of the Virgin of the late 14th century, which has the nickname Madonna della vittoria (\"Madonna of Victory\"), because it is said to commemorate the victory of the Anjou dynasty over the Hohenstaufen in Southern Italy.",
+        "## Foundation and construction history",
+        "The present church stands on the site of an older one, that at the time of Emperor Frederick II was turned into a mosque for the use of the Saracens from Sicily who had been resettled in the nearby Lucera Castle and retained their Islamic belief, from whom Frederick formed his bodyguard.",
+        "After the massacre or enslavement of most of the Saracens in 1300 under Charles II of Naples the mosque was destroyed. Charles ordered a new church (the present cathedral) to be built on the site, probably under the supervision of the master builder Pierre d'Agincourt. Construction was completed by 1317. It is the southernmost Gothic brick church in continental Italy and one of the few examples of Gotico Angioino style outside the city of Naples.",
+        "In the 16th and 17th centuries the church interior was refurbished according to the taste of the Baroque. In the 19th century these alterations were to some extent undone. Pope Gregory XVI elevated the church to the rank of a basilica minor in 1834.",
+        "## West front",
+        "The asymmetrical west front is in three parts. The left and central parts date from the 14th century. Both are very plain. Above the side portal on the left the wall is broken only by a simple window with a pointed arch, while in the centre over the main portal is a single round window, which - unusually for an important Apulian church - has not been elaborated into a rose window. The right-hand part of the west front, constructed later, is formed by a tower of generally Romanesque appearance, even though it is more recent than the Gothic portions . The octagonal cupola is of the 16th century. Despite the overall simplicity of the west front, the figure carvings on the portals are well-executed in their detail.",
+        "## Interior and furnishings",
+        "## Altar",
+        "The cathedral interior is that of a basilica heavily influenced by the style of French Gothic cathedrals, as exemplified by the three aisles set in a church of cruciform groundplan.",
+        "French influence is clearly seen in the arcades of pointed arches of the wide central aisle and the pillars which support them. The half-columns in front of them are of considerably greater age. The high walls of the nave are pierced only by very small lancet windows.",
+        "The transept is of notable depth, while the choir also has lancet windows. The east end of the cathedral terminates in three apses.",
+        "The statue of the Madonna della Vittoria is on the altar in the left arm of the transept. The 15th-century frescoes in the left-hand apse are of particular note, while the right-hand apse contains a crucifix from the Rhineland of about 1340 as well as the gravestone of a French knight, also from the 14th century. The pulpit dates from 1560.",
+        "The stone table, supported by octagonal columns with various capitals, which now forms the high altar is of particular historical interest, was originally a table in Castel Fiorentino, where Emperor Frederick II died in 1250."
+      ],
+      "questions": [
+        {
+          "question": "Why is Lucera’s Cathedral also popularly known as Santa Maria della Vittoria?",
+          "options": [
+            "It was built to celebrate Emperor Frederick II's military campaigns in Sicily",
+            "It houses a gilded wooden statue of the Virgin commemorating the Anjou dynasty's victory over the Hohenstaufen",
+            "Pope Gregory XVI granted it the title when he elevated it to a minor basilica in 1834",
+            "The cathedral was constructed directly over the ruins of a Roman temple dedicated to Victory"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "What stood on the site immediately before Charles II of Naples ordered the present cathedral built in 1300?",
+          "options": [
+            "A Baroque chapel refurbished in the 16th century",
+            "A Romanesque tower built by Pierre d'Agincourt",
+            "An older church that had been converted into a mosque for Sicilian Saracens under Emperor Frederick II",
+            "Castel Fiorentino, the palace where Emperor Frederick II died"
+          ],
+          "answer": 2
+        },
+        {
+          "question": "What is unusual about the west front of Lucera’s Cathedral compared to other important Apulian churches?",
+          "options": [
+            "It features three identical rose windows across the facade",
+            "Its Romanesque-style tower on the right is actually newer than its 14th-century Gothic sections",
+            "The round window above the central portal has not been elaborated into a rose window",
+            "Its portals completely lack any figure carvings or decorative details"
+          ],
+          "answer": 2
+        },
+        {
+          "question": "What is the historical origin of the stone table that forms the cathedral's high altar?",
+          "options": [
+            "It was brought from the Rhineland alongside a 14th-century crucifix",
+            "It was originally a table in Castel Fiorentino, where Emperor Frederick II died in 1250",
+            "It was salvaged from the 14th-century gravestone of a French knight",
+            "It was carved from the pillars of the mosque destroyed in 1300"
+          ],
+          "answer": 1
+        }
+      ]
     },
     {
       "id": "sanfrancesco",
       "city": "Lucera",
       "lat": 41.51056,
       "lng": 15.33344,
-      "name": "Basilica of Saint Francis",
-      "hint": "Head north to Piazza Tribunali: a simple Gothic church keeps the body of a saint who was born in Lucera.",
-      "info": "This Gothic church was built by the Angevin king Charles II at the beginning of the 14th century. Today it is the shrine of Saint Francesco Antonio Fasani, a Franciscan friar born in Lucera in 1681, who helped the poor and the prisoners. Pope John Paul II made him a saint in 1986.",
-      "question": "Which saint, born in Lucera, rests in this basilica?",
-      "options": ["Saint Francesco Antonio Fasani", "Saint Nicholas", "Saint Pio of Pietrelcina"],
-      "answer": 0
+      "name": "Saint Francis' Church",
+      "hint": "Head north to Piazza Tribunali: a simple Gothic church with a big rose window keeps the tomb of a holy friar.",
+      "text": [
+        "The Church of St. Francis represents the city's most distinguished Gothic monument together with the Angevin cathedral. Its foundation dates back to the early fourteenth century.",
+        "After the Saracens were dispersed in the year 1300, Charles II of Anjou obtained permission from Boniface VIII to build a church and a convent in honor of the Poor Man of Assisi (il Poverello d'Assisi). Built between 1301 and 1304, the church features a simple, linear structure.",
+        "Following the earthquake of March 20, 1731, it underwent a series of late-Baroque restorations and embellishments, only partially removed between 1936 and 1942, when the church was restored to its original Gothic-Angevin splendor.",
+        "Franciscan Gothic Architecture The building faithfully reproduces the layout of the simplest Franciscan churches: a soaring, single nave devoid of side chapels, covered by a trussed roof, and a pentagonal choir enriched with pointed arches and rib vaults. The austere, square exterior facade is embellished with only two splendid elements: the portal surmounted by the Angevin coat of arms, rich in architectural elegance despite its asymmetry, and the large rose window framed by three concentric circles adorned with foliage in relief.",
+        "Artistic Heritage and Sculptures Inside, the spacious and solemn interior houses important masterpieces:",
+        "The coffered ceiling: A work of extraordinary precision and decorative richness that recalls the ceilings of the public palaces of Venice and Florence.",
+        "Frescoes and sculptures: In the choir lies the fifteenth-century fresco of the Annunciation, framed by a Gothic single-lancet window; the church also houses the funerary monument of Giovannella Falcone and her husband Antonio Santa y de Paglias, an eighteenth-century wooden Christ, and two wooden statues of the Immaculate Conception and St. Francis sculpted by Giacomo Colombo.",
+        "Sepulchral memorials: Inside the church is the tomb of the Venerable Father Master Francesco Antonio Fasano (1681–1742), a figure of the highest Franciscan spirituality and humility.",
+        "The Cloister and Historical Events The adjoining Friars Minor convent, converted into a prison following the Napoleonic suppression, originally preserved a monumental cloister, elegant, pointed arches of which have been brought back to light. Despite the ravages of time and alterations undergone over the centuries, the church has retained its religious solemnity and Gothic grandeur.",
+        "By decree of January 25, 2001, the Bishop of Lucera-Troia elevated the Church of St. Francis of Assisi to a Shrine under the title of \"St. Francis Antonio Fasani.\" In 2007, the Italian Federation of UNESCO Clubs and Centers recognized the church as a \"Monument Bearing Witness to a Culture of Peace.\" On November 16, 2010, the cell where the saint lived for 35 years and died once again became part of the convent in Lucera. On May 11, 2012, at the request of the Bishop of Lucera, the Shrine was declared a minor basilica."
+      ],
+      "questions": [
+        {
+          "question": "When was the Church of St. Francis built, and what preceded its construction?",
+          "options": [
+            "Between 1301 and 1304, after Charles II of Anjou obtained permission from Pope Boniface VIII following the 1300 dispersion of the Saracens",
+            "Between 1731 and 1742, after the March 20, 1731 earthquake destroyed an earlier Gothic-Angevin church",
+            "Between 1936 and 1942, after Napoleonic forces converted the adjoining convent into a prison",
+            "Between 2001 and 2012, after the church was elevated to a shrine under the title of St. Francis Antonio Fasani"
+          ],
+          "answer": 0
+        },
+        {
+          "question": "Which architectural feature characterizes the interior layout of the Church of St. Francis?",
+          "options": [
+            "Three aisles separated by marble columns and flanking side chapels",
+            "A single, soaring nave without side chapels, ending in a pentagonal/polygonal apse",
+            "A Greek-cross floor plan topped with a central Baroque dome",
+            "Two parallel naves divided by a row of sandstone altars"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Which of the following artworks can be found inside the church?",
+          "options": [
+            "A sixteenth-century fresco of the Last Judgment on the entrance wall",
+            "Marble busts of Charles II of Anjou and Pope Boniface VIII",
+            "A fifteenth-century fresco of the Annunciation and two wooden statues by Giacomo Colombo",
+            "A bronze altarpiece sculpted by Aniello Stellato in 1942"
+          ],
+          "answer": 2
+        }
+      ]
     },
     {
-      "id": "fortezza",
+      "id": "castle",
       "city": "Lucera",
       "lat": 41.50928,
       "lng": 15.32288,
       "radius": 220,
-      "name": "Swabian-Angevin Fortress",
-      "hint": "Last stage! Climb to the hill on the western edge of town: a huge wall with many towers is waiting for you.",
-      "info": "On Colle Albano, Emperor Frederick II of Swabia built a palace in 1233. Later, from 1269, Charles I of Anjou surrounded the hill with an enormous wall with towers, turning it into one of the largest fortresses in southern Italy.",
-      "question": "Which emperor built the first palace on this hill in 1233?",
-      "options": ["Charlemagne", "Frederick II", "Augustus"],
-      "answer": 1
+      "name": "Lucera's Castle",
+      "hint": "Last stage! Climb the highest hill, on the western edge of town: a huge wall with many towers is waiting for you.",
+      "text": [
+        "A tour of a significant castle in southern Italy, Castle Lucera. Lucera is built on three hills, with the Albano Hill being the highest and home to the Swabian-Angevin fortress. The city's history begins on this hill, where traces of human settlements from 3,000 BCE have been found. It likely housed the Roman acropolis and served as a key observation point for both the sky and surrounding area. Temples once stood on these hills, and the forest that covered them was considered sacred due to the alignment of the three hills with the sun during solstices—a fact highlighted by archaeo-astronomy studies. The first sunbeam of the summer solstice aligns perfectly across the hills, marking significant points in the city, such as the Holy Gate in the north and the Acana Gate in the south. Throughout the year, the sun's movement at dawn traces the city's boundaries, crossing the historic center and Roman amphitheater at the equinoxes. This solar alignment suggests that Lucera was designed with solstices in mind, earning it the title \"City of Solstices.\" The name Lucera is linked to lux, which means light, and lucus, which means sacred forest, making Albano Hill the symbolic heart of the city.",
+        "The current castle ruins date back to the 13th century. Today only remnants of the castle and its walls remain. The castle was commissioned in 1233 AD by Holy Roman Emperor Frederick II, who resettled Saracen rebels from Sicily in Lucera to pacify the region. Built on the foundations of a Romanesque cathedral, the walls were later added between 1269 and 1283 by Charles I of Anjou, converting the structure of an imperial palace to a fortified military garrison.",
+        "The fortress's extensive wall, about 900 meters long, included towers like the Lion Tower, inscribed with geometric figures and letters likely engraved by masons. The Queen's Tower retains its original battlements, and the main gate, once preceded by a drawbridge, was accompanied by three secondary gates. Historical documents describe a large residential complex—65 houses, a chapel, and an advanced rainwater collection system built within the fortress. The construction, led by transalpine architects, coincided with the spread of Gothic culture in southern Italy. The surrounding irregular wall includes 13 square towers, two pentagonal bastions, seven buttresses, and two cylindrical corner towers—elements likely part of Frederick's original plan. The castle was constructed using materials from nearby Roman ruins and is situated on the site of the ancient Roman city's acropolis. In 1456 an earthquake caused significant damage, and by the 18th century much of the castle was demolished for materials to build a court. Restoration began in the 19th century. The visible square, truncated pyramidal base reflects French architectural influence, while the original Hohenstaufen (Frederick II’s) castle, housed within the structure, rose three floors around a central courtyard. The octagonal shape of the courtyard is reminiscent of Frederick II's famous Castel del Monte. Lucera, once the most Arab-influenced city in Apulia, became home to over 15,000-20,000 Arabs moved there by Frederick II, transforming the enclosure into a residence for 200 dignitaries, the mint, and the state treasury. The ruins of this fortress remain a testament to the city's historical significance. Archaeological research from the late 20th century uncovered a complex system of structures on this hill, revealing continuous occupation from prehistoric times through the Middle Ages. The Roman acropolis of Lucera, designed for defensive and religious purposes, likely overlapped with an earlier Daunian settlement. However, reconstructing the exact layout is challenging due to the fragmented reuse of architectural fragments, as seen in the old town's buildings. Remnants of a paved area bordered by marble columns of eastern origin are still visible. Medieval pits suggest part of the area was used for wheat storage. Recent findings also uncovered tombs likely belonging to Lombard warriors, based on swords found in the burial context. After transforming the castle into a military citadel after defeating the Swabians, Charles I of Anjou expanded the fortress with a new wall circuit, converting it from an imperial palace to a defensive stronghold similar to those in Tabor and Caesarea Maritima in Palestine.",
+        "The Swabian castle originally had a street-level entrance, while the later French addition did not. Some theories suggest access was gained via ladders or underground tunnels. A 14-meter-deep cistern beneath the courtyard supplied water to the castle. Although no records exist of its start or completion, the original structure can be reconstructed from 18th-century travelers' drawings and surviving elements. The palace, resembling a tall tower, dominated Lucera and the Tavoliere plain. Historical sources highlight Frederick II's efforts to enrich the palace with ancient art and Roman marble, as well as the vibrant court life, including the skilled work of Saracen artisans producing textiles, carpets, weapons, and ceramics. The palace was a sturdy quadrangular tower, its walls covered in coral breccia with four residential wings arranged around a central courtyard. The upper level featured an octagonal design, a characteristic that, along with the use of varied materials, recalls the architectural style of Castel del Monte."
+      ],
+      "questions": [
+        {
+          "question": "According to archaeo-astronomy studies mentioned in the passage, why has Lucera earned the title \"City of Solstices\"?",
+          "options": [
+            "The three hills align with the sun during solstices—with the first summer solstice sunbeam marking points like the Holy Gate and Acana Gate—and dawn sunlight traces city boundaries across the year",
+            "Frederick II built the castle walls so that their shadow forms a sundial pointing toward the Roman amphitheater at noon",
+            "The Lion Tower contains mason engravings that record the exact dates of every solstice in the 13th century",
+            "The Queen's Tower was originally constructed as a medieval observatory by Arab astronomers resettled from Sicily"
+          ],
+          "answer": 0
+        },
+        {
+          "question": "How did Charles I of Anjou change the castle and its purpose between 1269 and 1283?",
+          "options": [
+            "He demolished the 13 square towers and replaced the palace with a residential complex of 65 houses",
+            "He added walls and converted an imperial palace into a fortified military garrison and stronghold",
+            "He repaired damage from the 1456 earthquake and dismantled the castle to build a local court",
+            "He restored the original Romanesque cathedral on top of the fortress ruins"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Which architectural feature of Frederick II's castle or palace recalls Castel del Monte?",
+          "options": [
+            "A 900-meter perimeter wall with two cylindrical corner towers",
+            "A drawbridge leading directly to the main gate and three secondary gates",
+            "An octagonal design/courtyard",
+            "A 14-meter-deep cistern built beneath the outer moat"
+          ],
+          "answer": 2
+        },
+        {
+          "question": "What did archaeological research on Albano Hill reveal about its history?",
+          "options": [
+            "Human occupation was limited strictly to the 13th-century Swabian-Angevin period",
+            "The hill showed continuous occupation from prehistoric times through the Middle Ages, including medieval wheat-storage pits and likely Lombard warrior tombs",
+            "The Roman acropolis was built without reusing materials from earlier structures and remains completely intact",
+            "The castle was originally built over a Lombard cemetery containing no trace of earlier settlements"
+          ],
+          "answer": 1
+        }
+      ]
     }
   ]
 }

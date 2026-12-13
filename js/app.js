@@ -5,7 +5,7 @@
 import { parseMonuments } from './monuments.js';
 
 const LOGO = 'assets/logo-fraccacreta.jpg', EU = 'assets/eu-cofunded.jpg';
-const KEY = 'erg_play_v3';
+const KEY = 'erg_play_v4';
 const PTS = [100, 40, 0];               // points by number of wrong tries before the right one
 const ptsFor = w => PTS[Math.min(w, PTS.length - 1)];
 let STAGES = [], ARRIVE_M = 150, DUR_MIN = 60;
@@ -21,20 +21,31 @@ function hav(a, b) { const R = 6371000, r = x => x * Math.PI / 180, dLa = r(b[0]
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } };
 
 /* ---------- Game state (saved on this phone) ---------- */
-let G = null; // { team, startAt, endAt, done:{id:{w,pts}}, wo:{id:[i]}, arrived:{id:true}, finishedAt }
+let G = null; // { team, startAt, endAt, done:{'stage:q':{w,pts}}, wo:{'stage:q':[i]}, arrived:{stage:true}, finishedAt }
 try { G = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
 const save = () => { try { G ? localStorage.setItem(KEY, JSON.stringify(G)) : localStorage.removeItem(KEY); } catch (e) { } };
-const stageIdx = () => { let i = 0; while (i < STAGES.length && G.done[STAGES[i].id]) i++; return i; };
+const qk = (s, k) => s.id + ':' + k;                                   // key of question k of stage s
+const qDone = s => s.qs.filter((_, k) => G.done[qk(s, k)]).length;
+const stageDone = s => qDone(s) === s.qs.length;
+const qIdx = s => s.qs.findIndex((_, k) => !G.done[qk(s, k)]);          // next question of a stage
+const stageWrong = s => s.qs.reduce((n, _, k) => n + (G.done[qk(s, k)]?.w || 0), 0);
+const stagePts = s => s.qs.reduce((n, _, k) => n + (G.done[qk(s, k)]?.pts || 0), 0);
+const QN = () => STAGES.reduce((n, s) => n + s.qs.length, 0);
+const MAXP = () => QN() * PTS[0];
+const stagesDone = () => STAGES.filter(stageDone).length;
+const stageIdx = () => { let i = 0; while (i < STAGES.length && stageDone(STAGES[i])) i++; return i; };
+const isArrived = s => !s.ll || !!G.arrived[s.id];                     // a stage without coordinates needs no walking
+const locIdx = () => { for (let i = stageIdx(); i < STAGES.length; i++) if (STAGES[i].ll) return i; return -1; }; // next stage on the map
 const points = () => Object.values(G.done).reduce((s, d) => s + d.pts, 0);
 const firstTry = () => Object.values(G.done).filter(d => !d.w).length;
 const isOver = () => !!G && (!!G.finishedAt || Date.now() >= G.endAt);
 const elapsed = () => (G.finishedAt || Math.min(Date.now(), G.endAt)) - G.startAt;
-const ui = { screen: 'splash', view: 'stage', gps: 'wait', demo: false, sel: null };
+const ui = { screen: 'splash', view: 'stage', gps: 'wait', demo: false, sel: null, tab: 'text' };
 
 function newGame(team) {
  const now = Date.now();
  G = { team, startAt: now, endAt: now + DUR_MIN * 60000, done: {}, wo: {}, arrived: {}, finishedAt: 0 };
- save(); ui.view = 'stage'; ui.sel = null; show('game');
+ save(); ui.view = 'stage'; ui.sel = null; ui.tab = 'text'; show('game');
 }
 
 /* ---------- Screens ---------- */
@@ -52,7 +63,7 @@ function render() {
    <div class="col" style="text-align:center">
     <div class="kicker">ITES A. Fraccacreta · Erasmus+</div>
     <h1 class="hero">Escape Room<br><span class="grad">Erasmus</span></h1>
-    <p class="sub">${STAGES.length} monuments · take your time, answer well</p>
+    <p class="sub">${STAGES.length} stages · ${QN()} questions · take your time, answer well</p>
     <div class="col" style="margin-top:12px">
      ${G && !isOver() ? `<button class="btn pri big" data-act="resume">Continue · ${esc(G.team)}</button>` : ''}
      ${G && isOver() ? `<button class="btn pri big" data-act="result">See your result</button>` : ''}
@@ -66,6 +77,7 @@ function render() {
    <div class="sec">How it works</div>
    <div class="list">
     <div class="li"><span class="ic" style="background:var(--blue)">📍</span><div class="tx">Walk to each monument<small>Follow the clue and the map. GPS opens the stage when you are there.</small></div></div>
+    <div class="li"><span class="ic" style="background:var(--indigo)">📖</span><div class="tx">Read the text together<small>At each stage you get a text: all the answers are in it. Split the reading so everyone looks for an answer.</small></div></div>
     <div class="li"><span class="ic" style="background:var(--green)">🧠</span><div class="tx">Think, then answer<small>Right at the 1st try: <b>${PTS[0]}</b> pts · 2nd try: <b>${PTS[1]}</b> · later: <b>${PTS[2]}</b>. Guessing does not pay!</small></div></div>
     <div class="li"><span class="ic" style="background:var(--orange)">⏱</span><div class="tx">Finish first<small>Same points? The fastest group wins. Time limit: ${DUR_MIN} min.</small></div></div>
     <div class="li"><span class="ic" style="background:#25d366">💬</span><div class="tx">Send your result<small>At the end, share the result image in your class WhatsApp group.</small></div></div>
@@ -85,18 +97,18 @@ function render() {
 let shotBlob = null, shotUrl = null;
 const when = () => new Date(G.finishedAt || G.endAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 function summaryText() {
- return `🏛️ Escape Room Erasmus – ${G.team}\n⭐ ${points()} / ${STAGES.length * 100} points\n✅ ${firstTry()}/${STAGES.length} right at the first try\n⏱ Time: ${fmtTime(elapsed())}\n📅 ${when()}`;
+ return `🏛️ Escape Room Erasmus – ${G.team}\n⭐ ${points()} / ${MAXP()} points\n✅ ${firstTry()}/${QN()} answers right at the first try\n🏛️ ${stagesDone()}/${STAGES.length} stages\n⏱ Time: ${fmtTime(elapsed())}\n📅 ${when()}`;
 }
 function renderResult() {
- const pts = points(), max = STAGES.length * 100, n = Object.keys(G.done).length, all = n === STAGES.length;
- const rows = STAGES.map(s => { const d = G.done[s.id]; const c = d ? (d.w ? 'var(--orange)' : 'var(--green)') : 'var(--label3)';
-  return `<div class="li"><span class="ic" style="background:${c}">${d ? (d.w ? '!' : '✓') : '–'}</span><div class="tx">${esc(s.n)}<small>${d ? (d.w ? `${d.w} wrong ${d.w > 1 ? 'tries' : 'try'}` : 'Right at the first try') : 'Not reached'}</small></div><span class="val">${d ? d.pts : 0}</span></div>`; }).join('');
+ const pts = points(), max = MAXP(), n = stagesDone(), all = n === STAGES.length;
+ const rows = STAGES.map(s => { const d = qDone(s), w = stageWrong(s), c = d ? (w ? 'var(--orange)' : 'var(--green)') : 'var(--label3)';
+  return `<div class="li"><span class="ic" style="background:${c}">${d ? (w ? '!' : '✓') : '–'}</span><div class="tx">${esc(s.n)}<small>${d ? `${d}/${s.qs.length} answered · ${w} wrong ${w === 1 ? 'try' : 'tries'}` : 'Not reached'}</small></div><span class="val">${stagePts(s)}</span></div>`; }).join('');
  $('#app').innerHTML = `<div class="scr"><div class="col" style="text-align:center;align-items:center">
   <div class="trophy">${all ? '🏆' : '⏱️'}</div>
   <div class="kicker">${all ? 'All stages completed' : "Time's up"} · ${esc(G.team)}</div>
   <div class="score" id="score">0<small> / ${max}</small></div>
   <div class="list" style="width:100%">
-   <div class="li"><span class="ic" style="background:var(--green)">✓</span><div class="tx">Right at the first try</div><span class="val">${firstTry()} / ${STAGES.length}</span></div>
+   <div class="li"><span class="ic" style="background:var(--green)">✓</span><div class="tx">Right at the first try</div><span class="val">${firstTry()} / ${QN()}</span></div>
    <div class="li"><span class="ic" style="background:var(--orange)">⏱</span><div class="tx">Time</div><span class="val" id="rTime">${fmtTime(elapsed())}</span></div>
    <div class="li"><span class="ic" style="background:var(--blue)">📍</span><div class="tx">Stages</div><span class="val">${n} / ${STAGES.length}</span></div>
   </div>
@@ -133,11 +145,11 @@ async function makeShot() {
  x.fillStyle = '#fff'; x.font = F(800, 76); x.fillText(G.team.slice(0, 24), W / 2, 395);
  rr(70, 440, W - 140, 690, 48); x.fillStyle = '#fff'; x.fill();
  x.fillStyle = '#1c1c1e'; x.font = F(800, 200); x.fillText(String(points()), W / 2, 680);
- x.fillStyle = '#8e8e93'; x.font = F(600, 44); x.fillText(`points out of ${STAGES.length * 100}`, W / 2, 745);
- const stats = [['First try', `${firstTry()}/${STAGES.length}`, '#34c759'], ['Time', fmtTime(elapsed()), '#ff9500'], ['Stages', `${Object.keys(G.done).length}/${STAGES.length}`, '#007aff']];
+ x.fillStyle = '#8e8e93'; x.font = F(600, 44); x.fillText(`points out of ${MAXP()}`, W / 2, 745);
+ const stats = [['First try', `${firstTry()}/${QN()}`, '#34c759'], ['Time', fmtTime(elapsed()), '#ff9500'], ['Stages', `${stagesDone()}/${STAGES.length}`, '#007aff']];
  stats.forEach(([l, v, col], i) => { const cx = 70 + (W - 140) / 6 * (1 + 2 * i); x.fillStyle = col; x.font = F(800, 64); x.fillText(v, cx, 880); x.fillStyle = '#8e8e93'; x.font = F(600, 32); x.fillText(l, cx, 930); });
  const n = STAGES.length, sz = 46, gap = 18, sx = W / 2 - (n * sz + (n - 1) * gap) / 2;
- STAGES.forEach((s, i) => { const d = G.done[s.id], cx = sx + i * (sz + gap) + sz / 2; x.fillStyle = d ? (d.w ? '#ff9500' : '#34c759') : '#e5e5ea'; x.beginPath(); x.arc(cx, 1020, sz / 2, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = F(700, 26); x.fillText(String(i + 1), cx, 1030); });
+ STAGES.forEach((s, i) => { const d = stageDone(s), w = stageWrong(s), cx = sx + i * (sz + gap) + sz / 2; x.fillStyle = d ? (w ? '#ff9500' : '#34c759') : '#e5e5ea'; x.beginPath(); x.arc(cx, 1020, sz / 2, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = F(700, 26); x.fillText(String(i + 1), cx, 1030); });
  x.fillStyle = '#8e8e93'; x.font = F(500, 30); x.fillText(when(), W / 2, 1090);
  const ew = 460, eh = ew * eu.height / eu.width; rr(W / 2 - ew / 2 - 16, 1175, ew + 32, eh + 24, 18); x.fillStyle = '#fff'; x.fill(); x.drawImage(eu, W / 2 - ew / 2, 1187, ew, eh);
  return new Promise(r => c.toBlob(r, 'image/png'));
@@ -195,43 +207,52 @@ function updateGame() {
  renderStage(); updateMap(); updMapBar(); updDist();
  const si = stageIdx(); if (si !== lastStage) { if (lastStage >= 0) focus(); lastStage = si; }
 }
+const para = t => t.startsWith('## ') ? `<h4>${esc(t.slice(3))}</h4>` : `<p>${esc(t)}</p>`;
 function renderStage() {
  const el = $('#pStage'), idx = stageIdx(), n = STAGES.length; if (!el) return;
- const prog = `<div class="prog">${STAGES.map((s, i) => { const d = G.done[s.id]; return `<i class="${d ? (d.w ? 'w' : 'ok') : i === idx ? 'cur' : ''}"></i>`; }).join('')}</div>`;
- const st = STAGES[idx], arr = !!G.arrived[st.id];
- const head = `<div class="row"><span class="kicker">STAGE ${idx + 1} OF ${n} · ${esc(st.c).toUpperCase()}</span><span class="tag ${arr ? 'on' : ''}">${arr ? 'On site' : 'On the way'}</span></div><h2>${esc(st.n)}</h2>`;
+ const prog = `<div class="prog">${STAGES.map((s, i) => { const d = stageDone(s); return `<i class="${d ? (stageWrong(s) ? 'w' : 'ok') : i === idx ? 'cur' : ''}"></i>`; }).join('')}</div>`;
+ const st = STAGES[idx], arr = isArrived(st);
+ const head = `<div class="row"><span class="kicker">STAGE ${idx + 1} OF ${n} · ${esc(st.c).toUpperCase()}</span><span class="tag ${arr ? 'on' : ''}">${!st.ll ? 'No walking' : arr ? 'On site' : 'On the way'}</span></div><h2>${esc(st.n)}</h2>`;
  let b;
  if (!arr) b = `<div class="card">${head}<div class="quote"><b>Clue</b>${esc(st.h)}</div></div>
   <div class="card"><div class="row"><span class="mut">Distance</span><span class="dist" id="dist">–</span></div><button class="btn pri big" data-act="arrived" id="arrBtn">We have arrived</button><div class="note" id="arrNote"></div></div>`;
  else {
-  const wo = G.wo[st.id] || [], worth = ptsFor(wo.length);
-  b = `<div class="card">${head}<div class="sec" style="margin:4px 0 -4px">Read this to your group</div><p>${esc(st.i)}</p></div>
-  <div class="card" style="padding-bottom:12px"><div class="row"><span class="kicker">QUESTION</span><span class="tag ${worth ? 'on' : ''}">Worth ${worth} pts</span></div><h3>${esc(st.q)}</h3></div>
-  <div class="list" id="opts">${st.o.map((o, i) => `<button class="opt ${ui.sel === i ? 'sel' : ''}" data-act="pick" data-o="${i}" ${wo.includes(i) ? 'disabled' : ''}><span class="rd"></span>${esc(o)}</button>`).join('')}</div>
+  const k = qIdx(st), q = st.qs[k], key = qk(st, k), wo = G.wo[key] || [], worth = ptsFor(wo.length);
+  const seg = `<div class="seg" role="tablist"><button class="${ui.tab !== 'q' ? 'on' : ''}" data-act="stab" data-t="text">📖 Text</button><button class="${ui.tab === 'q' ? 'on' : ''}" data-act="stab" data-t="q">❓ Question ${k + 1}/${st.qs.length}</button></div>`;
+  if (ui.tab !== 'q') b = `<div class="card">${head}${!st.ll ? `<div class="quote">${esc(st.h)}</div>` : ''}</div>${seg}
+  <div class="card read">${st.t.map(para).join('')}</div>
+  <button class="btn pri big" data-act="stab" data-t="q">Go to the questions</button>
+  <p class="note" style="text-align:center">Tip: split the text – everyone looks for one answer.</p>`;
+  else b = `<div class="card">${head}</div>${seg}
+  <div class="card" style="padding-bottom:12px"><div class="row"><span class="kicker">QUESTION ${k + 1} OF ${st.qs.length}</span><span class="tag ${worth ? 'on' : ''}">Worth ${worth} pts</span></div><h3>${esc(q.q)}</h3></div>
+  <div class="list" id="opts">${q.o.map((o, i) => `<button class="opt ${ui.sel === i ? 'sel' : ''}" data-act="pick" data-o="${i}" ${wo.includes(i) ? 'disabled' : ''}><span class="rd"></span>${esc(o)}</button>`).join('')}</div>
   <button class="btn pri big" data-act="check" id="checkBtn" ${ui.sel == null ? 'disabled' : ''}>Check answer</button>
-  <p class="note" style="text-align:center">No rush: talk with your group before you check.</p>`;
+  <p class="note" style="text-align:center">No rush: look for the answer in the text before you check.</p>`;
  }
  el.innerHTML = `<div class="stk">${prog}${b}<button class="btn danger" data-act="quit">End game</button></div>`;
 }
 function check() {
  if (isOver() || ui.sel == null) return;
- const i = stageIdx(), st = STAGES[i]; if (!st || !G.arrived[st.id]) return;
- const o = ui.sel, wo = (G.wo[st.id] = G.wo[st.id] || []); if (wo.includes(o)) return;
+ const i = stageIdx(), st = STAGES[i]; if (!st || !isArrived(st)) return;
+ const k = qIdx(st), q = st.qs[k], key = qk(st, k);
+ const o = ui.sel, wo = (G.wo[key] = G.wo[key] || []); if (wo.includes(o)) return;
  ui.sel = null;
- if (o === st.a) {
-  const pts = ptsFor(wo.length); G.done[st.id] = { w: wo.length, pts };
+ if (o === q.a) {
+  const pts = ptsFor(wo.length); G.done[key] = { w: wo.length, pts };
+  const last = stageDone(st);
   if (stageIdx() >= STAGES.length) G.finishedAt = Date.now();
+  if (last) ui.tab = 'text';
   save(); buzz(40);
-  success(pts, () => updateGame());
+  success(pts, last ? 'Stage completed!' : `Question ${k + 2} of ${st.qs.length} next`, () => { updateGame(); const p = $('#pStage'); if (p) p.scrollTop = 0; });
  } else {
   wo.push(o); save(); buzz([60, 40, 60]);
   renderStage(); const l = $('#opts'); if (l) l.classList.add('shake');
-  toast(`Not quite. Think again – next right answer: ${ptsFor(wo.length)} pts`, 'bad');
+  toast(`Not quite. Look in the text again – next right answer: ${ptsFor(wo.length)} pts`, 'bad');
  }
 }
-function success(pts, done) {
+function success(pts, sub, done) {
  const ov = document.createElement('div'); ov.className = 'ok-ov';
- ov.innerHTML = `<div class="ok-box"><svg class="check" viewBox="0 0 84 84"><circle cx="42" cy="42" r="38"/><path d="M25 43l11 11 23-24"/></svg><b>Correct!</b><span>+${pts} points</span></div>`;
+ ov.innerHTML = `<div class="ok-box"><svg class="check" viewBox="0 0 84 84"><circle cx="42" cy="42" r="38"/><path d="M25 43l11 11 23-24"/></svg><b>Correct!</b><span>+${pts} points</span><small>${esc(sub)}</small></div>`;
  document.body.appendChild(ov);
  setTimeout(() => { ov.classList.add('out'); setTimeout(() => { ov.remove(); done(); }, 300); }, 1300);
 }
@@ -254,7 +275,7 @@ function initMap() {
  // OpenStreetMap only: free, no API key, light map with all the small streets and their names
  L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
  L_.control.zoom({ position: 'bottomleft' }).addTo(map);
- stM = {}; STAGES.forEach((s, i) => { const m = L_.marker(s.ll, { icon: pinIcon(i + 1, 'p-lock') }).addTo(map); m.bindTooltip(esc(s.n), { direction: 'top', offset: [0, -18] }); m._k = ''; stM[s.id] = m; });
+ stM = {}; STAGES.forEach((s, i) => { if (!s.ll) return; const m = L_.marker(s.ll, { icon: pinIcon(i + 1, 'p-lock') }).addTo(map); m.bindTooltip(esc(s.n), { direction: 'top', offset: [0, -18] }); m._k = ''; stM[s.id] = m; });
  focus(false); setTimeout(() => focus(false), 300);
  updateMap(); const p = curPos(); if (p) drawMe(p, 30);
 }
@@ -265,20 +286,20 @@ function focus(anim = true) {
  if (!map) return;
  if (!map.getContainer().offsetWidth) { needFocus = true; return; } // map tab hidden: do it when shown
  needFocus = false; map.invalidateSize();
- const i = stageIdx(); if (i >= STAGES.length) return;
+ const i = locIdx(); if (i < 0) return;
  const st = STAGES[i].ll, p = curPos(), o = { animate: anim, duration: .9 };
  if (p && hav(p, st) < NEAR) map.flyToBounds(L_.latLngBounds([p, st]), { padding: [70, 70], maxZoom: 18, ...o });
  else map.flyTo(st, 17, o);
 }
 function destroyMap() { if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; } if (map) { map.stop(); map.remove(); map = null; } meM = null; accC = null; toStage = null; stM = {}; firstFix = true; }
 function updateMap() {
- if (!map) return; const idx = stageIdx();
- STAGES.forEach((s, i) => { const d = G.done[s.id], c = d ? (d.w ? 'p-w' : 'p-ok') : i === idx ? 'p-cur' : 'p-lock', m = stM[s.id]; if (m && m._k !== c) { m.setIcon(pinIcon(i + 1, c)); m._k = c; } });
+ if (!map) return; const idx = locIdx();
+ STAGES.forEach((s, i) => { const d = stageDone(s), c = d ? (stageWrong(s) ? 'p-w' : 'p-ok') : i === idx ? 'p-cur' : 'p-lock', m = stM[s.id]; if (m && m._k !== c) { m.setIcon(pinIcon(i + 1, c)); m._k = c; } });
  updLine();
 }
 function updLine() {
- if (!map) return; const i = stageIdx(), p = curPos();
- if (!p || i >= STAGES.length) { if (toStage) { map.removeLayer(toStage); toStage = null; } return; }
+ if (!map) return; const i = locIdx(), p = curPos();
+ if (!p || i < 0) { if (toStage) { map.removeLayer(toStage); toStage = null; } return; }
  const ll = [p, STAGES[i].ll];
  if (!toStage) toStage = L_.polyline(ll, { color: '#007aff', weight: 4, opacity: .8, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(map); else toStage.setLatLngs(ll);
 }
@@ -307,11 +328,11 @@ function updMapBar() {
  c.textContent = (ui.gps === 'ok' ? '● ' : '○ ') + m[ui.gps]; c.style.color = ui.gps === 'ok' ? 'var(--green)' : '';
  const d = $('#demoBtn'); if (d) d.classList.toggle('on', ui.demo);
  const g = $('#goBtn'); if (g) g.style.display = ui.demo ? '' : 'none';
- const dir = $('#dirBtn'), i = stageIdx();
- if (dir && i < STAGES.length) { const [la, ln] = STAGES[i].ll; dir.href = `https://www.google.com/maps/dir/?api=1&destination=${la},${ln}&travelmode=walking`; }
+ const dir = $('#dirBtn'), i = locIdx();
+ if (dir && i >= 0) { const [la, ln] = STAGES[i].ll; dir.href = `https://www.google.com/maps/dir/?api=1&destination=${la},${ln}&travelmode=walking`; }
 }
 function updDist() {
- const el = $('#dist'); if (!el) return; const i = stageIdx(); if (i >= STAGES.length) return;
+ const el = $('#dist'); if (!el) return; const i = stageIdx(); if (i >= STAGES.length || !STAGES[i].ll) return;
  const p = curPos(), b = $('#arrBtn'), nt = $('#arrNote');
  if (!p) { el.textContent = '–'; b.disabled = !ui.demo; nt.textContent = ui.demo ? '' : 'Waiting for your location… (Demo on the map lets you try without walking.)'; return; }
  const d = hav(p, STAGES[i].ll), R = STAGES[i].r || ARRIVE_M; el.textContent = fmtDist(d);
@@ -328,13 +349,14 @@ function act(a, el) {
   case 'result': show('result'); break;
   case 'quit': if (confirm('End the game now? Your result will be final.')) { G.finishedAt = Date.now(); save(); show('result'); } break;
   case 'tab': ui.view = el.dataset.v; $('#gm').className = 'gm view-' + ui.view; if (map) { if (ui.view === 'map') setTimeout(() => { map.invalidateSize(); if (needFocus) focus(false); }, 60); else map.stop(); } break;
-  case 'arrived': { const st = STAGES[stageIdx()]; if (st) { G.arrived[st.id] = true; save(); buzz(30); updateGame(); } break; }
+  case 'arrived': { const st = STAGES[stageIdx()]; if (st) { G.arrived[st.id] = true; ui.tab = 'text'; save(); buzz(30); updateGame(); } break; }
+  case 'stab': ui.tab = el.dataset.t; ui.sel = null; renderStage(); { const p = $('#pStage'); if (p) p.scrollTop = 0; } break;
   case 'pick': { ui.sel = parseInt(el.dataset.o); document.querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', b === el)); $('#checkBtn').disabled = false; buzz(10); break; }
   case 'check': check(); break;
   case 'share': share().catch(e => { console.warn(e); toast('Could not share – use “Save image”', 'bad'); }); break;
   case 'saveImg': saveImg().catch(e => console.warn(e)); break;
   case 'demo': ui.demo = !ui.demo; if (!ui.demo && meM && myPos) drawMe(myPos); updMapBar(); updDist(); updLine(); break;
-  case 'goStage': { const i = stageIdx(); if (i >= STAGES.length) break; simPos = STAGES[i].ll.slice(); drawMe(simPos, 20); if (map) map.setView(simPos, 18); updDist(); break; }
+  case 'goStage': { const i = locIdx(); if (i < 0) break; simPos = STAGES[i].ll.slice(); drawMe(simPos, 20); if (map) map.setView(simPos, 18); updDist(); break; }
   case 'retryMap': initMap(); break;
   case 'center': { const p = curPos(); if (map && p) map.flyTo(p, 18, { duration: .8 }); break; }
   case 'focus': focus(); break;
@@ -351,7 +373,7 @@ async function boot() {
   const p = parseMonuments(await r.json());
   STAGES = p.stages; ARRIVE_M = p.arrive; DUR_MIN = p.minutes;
  } catch (e) { ui.err = String(e.message || e); ui.screen = 'dataErr'; render(); return; }
- if (G && Object.keys(G.done).some(k => !STAGES.find(s => s.id === k))) G = null; // data file changed
+ if (G && Object.keys(G.done).some(k => { const [id, n] = k.split(':'), s = STAGES.find(s => s.id === id); return !s || !s.qs[n]; })) G = null; // data file changed
  ui.screen = G && !isOver() ? 'game' : 'splash'; render();
  setInterval(() => { if (ui.screen === 'game') tick(); }, 1000);
 }

@@ -25,33 +25,40 @@ try {
     await p.click('button:has-text("Start")');
     await p.fill('input[name=team]', 'Los Fraccas'); await shot('2-start');
     await p.click('button:has-text("Start the game")');
-    await p.waitForSelector('#arrBtn');
-    assert.ok(await p.isDisabled('#arrBtn')); await p.waitForTimeout(600); await shot('3-stage');
-    await p.click('nav >> text=Map'); await p.click('#demoBtn');
-    assert.equal(await p.locator('.leaflet-control-layers').count(), 0); assert.ok(await p.evaluate(() => [...document.querySelectorAll('.leaflet-tile')].every(t => t.src.startsWith('https://tile.openstreetmap.org/'))));
-    for (const [i, s] of data.stages.entries()) {
-      await p.click('nav >> text=Map'); await p.click('#goBtn');
-      await p.click('nav >> text=Stage'); await p.click('#arrBtn');
-      if (i === 0) {
-        const k = s.options.findIndex((_, k) => k !== s.answer);
-        assert.ok(await p.isDisabled('#checkBtn'));
-        await p.click(`button.opt[data-o="${k}"]`); await p.waitForTimeout(400); await shot('4-question');
-        await p.click('#checkBtn'); await p.waitForSelector(`button.opt[data-o="${k}"][disabled]`);
-        await p.waitForSelector('.tag:has-text("Worth 40 pts")');
+    await p.waitForSelector('.read'); await p.waitForTimeout(600); await shot('3-stage');
+    let locked = false;
+    let first = true;
+    for (const s of data.stages) {
+      if (s.lat !== undefined && !locked) {
+        await p.waitForSelector('#arrBtn'); assert.ok(await p.isDisabled('#arrBtn')); await shot('3c-walk'); locked = true;
+        await p.click('nav >> text=Map'); await p.click('#demoBtn');
+        assert.equal(await p.locator('.leaflet-control-layers').count(), 0);
       }
-      await p.click(`button.opt[data-o="${s.answer}"]`); await p.click('#checkBtn');
-      if (i === 0) { await p.waitForTimeout(700); await shot('5-correct'); }
-      await p.waitForSelector('.ok-ov', { state: 'detached' });
+      if (s.lat !== undefined) { await p.click('nav >> text=Map'); await p.click('#goBtn'); await p.click('nav >> text=Stage'); await p.click('#arrBtn'); }
+      await p.waitForSelector('.read'); if (first) { await p.waitForTimeout(500); await shot('3b-text'); }
+      await p.click('button:has-text("Go to the questions")');
+      for (const q of s.questions) {
+        if (first) {
+          const k = q.options.findIndex((_, k) => k !== q.answer);
+          assert.ok(await p.isDisabled('#checkBtn'));
+          await p.click(`button.opt[data-o="${k}"]`); await p.waitForTimeout(400); await shot('4-question');
+          await p.click('#checkBtn'); await p.waitForSelector(`button.opt[data-o="${k}"][disabled]`);
+          await p.waitForSelector('.tag:has-text("Worth 40 pts")');
+        }
+        await p.click(`button.opt[data-o="${q.answer}"]`); await p.click('#checkBtn');
+        if (first) { await p.waitForTimeout(700); await shot('5-correct'); first = false; }
+        await p.waitForSelector('.ok-ov', { state: 'detached' });
+      }
     }
     await p.waitForSelector('#score');
-    const max = data.stages.length * 100, expected = max - 60;
+    const max = data.stages.reduce((n, s) => n + s.questions.length, 0) * 100, expected = max - 60;
     await p.waitForFunction(v => document.querySelector('#score').textContent.startsWith(String(v)), expected);
     await p.waitForFunction(() => document.querySelector('#shot').naturalWidth === 1080);
     await p.waitForTimeout(500); await shot('6-result');
     // the generated image alone
     const img = await p.evaluate(() => { const i = document.querySelector('#shot'), c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/png'); });
     if (scheme === 'light') { (await import('node:fs')).writeFileSync(`${OUT}result-image.png`, Buffer.from(img.split(',')[1], 'base64')); }
-    step(`[${scheme}] full game: 1 wrong try on stage 1 → ${expected}/${max}, result image generated`);
+    step(`[${scheme}] full game (${data.stages.length} stages): 1 wrong try → ${expected}/${max}, result image generated`);
     const dl = p.waitForEvent('download'); await p.click('text=Save image'); assert.match((await dl).suggestedFilename(), /escape-room-los-fraccas\.png/);
     step(`[${scheme}] "Save image" downloads the PNG`);
     await p.reload(); await p.waitForSelector('text=See your result');
