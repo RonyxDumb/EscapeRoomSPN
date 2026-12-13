@@ -31,7 +31,6 @@
 Guessing does not pay: take your time and talk with your group. **Same points? The fastest group wins** (the time is on the result image). Time limit: 120 minutes (`durationMinutes` in the data file).
 
 - 🗺️ **OpenStreetMap** street map (no API key), zoomed in at street level on you and the next stage, plus a **Directions** button (Google Maps, walking).
-- 🧪 **Demo** button on the map: try the game at school without walking (*Go to stage*).
 - 🌗 iPhone-style design, light and dark mode, animations.
 - 💾 Progress is saved on the phone: if you close the page, the game continues where you left it.
 - 🇬🇧 The whole game is in **English**.
@@ -46,7 +45,7 @@ Guessing does not pay: take your time and talk with your group. **Same points? T
 
 The reading texts for the groups, **without questions and answer keys**, are in [`texts/`](texts/) (Word files) – you can print them or share them with the groups.
 
-> Before the game, a teacher should walk the route once with Demo **off** to check that every stage unlocks.
+> Before the game, a teacher should walk the route once to check that every stage unlocks.
 
 ## Install it as an app
 

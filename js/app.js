@@ -40,7 +40,7 @@ const points = () => Object.values(G.done).reduce((s, d) => s + d.pts, 0);
 const firstTry = () => Object.values(G.done).filter(d => !d.w).length;
 const isOver = () => !!G && (!!G.finishedAt || Date.now() >= G.endAt);
 const elapsed = () => (G.finishedAt || Math.min(Date.now(), G.endAt)) - G.startAt;
-const ui = { screen: 'splash', view: 'stage', gps: 'wait', demo: false, sel: null, tab: 'text' };
+const ui = { screen: 'splash', view: 'stage', gps: 'wait', sel: null, tab: 'text' };
 
 function newGame(team) {
  const now = Date.now();
@@ -185,7 +185,7 @@ function confetti() {
 }
 
 /* ---------- Game screen ---------- */
-let map = null, meM = null, accC = null, stM = {}, watchId = null, myPos = null, simPos = null, lastGps = 0, firstFix = true, toStage = null, lastPts = -1;
+let map = null, meM = null, accC = null, stM = {}, watchId = null, myPos = null, lastGps = 0, firstFix = true, toStage = null, lastPts = -1;
 const icoMap = '<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';
 const icoPin = '<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 function mountGame() {
@@ -193,7 +193,7 @@ function mountGame() {
  $('#app').innerHTML = `<div class="gm view-${ui.view}" id="gm">
   <header class="top"><div class="brand"><img src="${LOGO}" alt=""><div><b>${esc(G.team)}</b><small id="hS"></small></div></div><div class="pill" id="tm">00:00</div><div class="pill pts" id="pts">0</div></header>
   <main class="main"><section class="pane pmap" id="pMap"><div id="map"></div>
-    <div class="mapbar"><span class="chip" id="gpsChip"></span><button class="chip" data-act="center">◎ Me</button><button class="chip" data-act="focus">🎯 Stage</button><a class="chip" id="dirBtn" target="_blank" rel="noopener">↗ Directions</a><button class="chip" data-act="demo" id="demoBtn">Demo</button><button class="chip" data-act="goStage" id="goBtn">📍 Go to stage</button></div></section>
+    <div class="mapbar"><span class="chip" id="gpsChip"></span><button class="chip" data-act="center">◎ Me</button><button class="chip" data-act="focus">🎯 Stage</button><a class="chip" id="dirBtn" target="_blank" rel="noopener">↗ Directions</a></div></section>
    <div class="side"><section class="pane pstage" id="pStage"></section></div></main>
   <nav class="nav"><button data-act="tab" data-v="stage">${icoPin}Stage</button><button data-act="tab" data-v="map">${icoMap}Map</button></nav></div>`;
  initMap(); startGps(); updateGame(); tick();
@@ -303,7 +303,7 @@ function updLine() {
  const ll = [p, STAGES[i].ll];
  if (!toStage) toStage = L_.polyline(ll, { color: '#007aff', weight: 4, opacity: .8, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(map); else toStage.setLatLngs(ll);
 }
-const curPos = () => (ui.demo && simPos) ? simPos : myPos;
+const curPos = () => myPos;
 function drawMe(ll, acc) {
  if (!map) return;
  if (!meM) { meM = L_.circleMarker(ll, { radius: 8, color: '#fff', weight: 3, fillColor: '#007aff', fillOpacity: 1 }).addTo(map); accC = L_.circle(ll, { radius: acc || 30, color: '#007aff', weight: 1, opacity: .4, fillOpacity: .1, interactive: false }).addTo(map); }
@@ -317,7 +317,7 @@ function startGps() {
  watchId = navigator.geolocation.watchPosition(p => {
   const n = Date.now(); if (n - lastGps < 2500) return; lastGps = n;
   const ll = [p.coords.latitude, p.coords.longitude]; const moved = !myPos || hav(myPos, ll) > 4; myPos = ll; ui.gps = 'ok';
-  if (moved) { if (!(ui.demo && simPos)) drawMe(ll, p.coords.accuracy); updDist(); }
+  if (moved) { drawMe(ll, p.coords.accuracy); updDist(); }
   if (firstFix && map) { firstFix = false; focus(); }
   updMapBar();
  }, () => { ui.gps = 'err'; updMapBar(); }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 20000 });
@@ -326,17 +326,15 @@ function updMapBar() {
  const c = $('#gpsChip'); if (!c) return;
  const m = { wait: 'Looking for GPS…', ok: 'GPS on', err: 'GPS off', na: 'No GPS', https: 'GPS needs HTTPS' };
  c.textContent = (ui.gps === 'ok' ? '● ' : '○ ') + m[ui.gps]; c.style.color = ui.gps === 'ok' ? 'var(--green)' : '';
- const d = $('#demoBtn'); if (d) d.classList.toggle('on', ui.demo);
- const g = $('#goBtn'); if (g) g.style.display = ui.demo ? '' : 'none';
  const dir = $('#dirBtn'), i = locIdx();
  if (dir && i >= 0) { const [la, ln] = STAGES[i].ll; dir.href = `https://www.google.com/maps/dir/?api=1&destination=${la},${ln}&travelmode=walking`; }
 }
 function updDist() {
  const el = $('#dist'); if (!el) return; const i = stageIdx(); if (i >= STAGES.length || !STAGES[i].ll) return;
  const p = curPos(), b = $('#arrBtn'), nt = $('#arrNote');
- if (!p) { el.textContent = '–'; b.disabled = !ui.demo; nt.textContent = ui.demo ? '' : 'Waiting for your location… (Demo on the map lets you try without walking.)'; return; }
+ if (!p) { el.textContent = '–'; b.disabled = true; nt.textContent = 'Waiting for your location… Allow location access for this site.'; return; }
  const d = hav(p, STAGES[i].ll), R = STAGES[i].r || ARRIVE_M; el.textContent = fmtDist(d);
- const ok = ui.demo || d <= R; b.disabled = !ok; nt.textContent = ok ? '' : `Get closer than ${R} m to unlock the stage.`;
+ const ok = d <= R; b.disabled = !ok; nt.textContent = ok ? '' : `Get closer than ${R} m to unlock the stage.`;
 }
 
 /* ---------- Actions ---------- */
@@ -355,8 +353,6 @@ function act(a, el) {
   case 'check': check(); break;
   case 'share': share().catch(e => { console.warn(e); toast('Could not share – use “Save image”', 'bad'); }); break;
   case 'saveImg': saveImg().catch(e => console.warn(e)); break;
-  case 'demo': ui.demo = !ui.demo; if (!ui.demo && meM && myPos) drawMe(myPos); updMapBar(); updDist(); updLine(); break;
-  case 'goStage': { const i = locIdx(); if (i < 0) break; simPos = STAGES[i].ll.slice(); drawMe(simPos, 20); if (map) map.setView(simPos, 18); updDist(); break; }
   case 'retryMap': initMap(); break;
   case 'center': { const p = curPos(); if (map && p) map.flyTo(p, 18, { duration: .8 }); break; }
   case 'focus': focus(); break;

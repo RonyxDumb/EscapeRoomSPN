@@ -1,4 +1,4 @@
-// End-to-end test: plays a full game on one simulated phone (demo mode), checks scoring and the result image.
+// End-to-end test: plays a full game on one simulated phone (GPS simulated at each stage), checks scoring and the result image.
 // Run with: npm run test:e2e   (needs Playwright + Chromium)
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -31,10 +31,10 @@ try {
     for (const s of data.stages) {
       if (s.lat !== undefined && !locked) {
         await p.waitForSelector('#arrBtn'); assert.ok(await p.isDisabled('#arrBtn')); await shot('3c-walk'); locked = true;
-        await p.click('nav >> text=Map'); await p.click('#demoBtn');
+        assert.equal(await p.locator('#demoBtn, #goBtn').count(), 0);
         assert.equal(await p.locator('.leaflet-control-layers').count(), 0);
       }
-      if (s.lat !== undefined) { await p.click('nav >> text=Map'); await p.click('#goBtn'); await p.click('nav >> text=Stage'); await p.click('#arrBtn'); }
+      if (s.lat !== undefined) { await ctx.setGeolocation({ latitude: s.lat + 0.0002, longitude: s.lng }); await p.waitForSelector('#arrBtn:not([disabled])', { timeout: 20000 }); await p.click('#arrBtn'); }
       await p.waitForSelector('.read'); if (first) { await p.waitForTimeout(500); await shot('3b-text'); }
       await p.click('button:has-text("Go to the questions")');
       for (const q of s.questions) {
