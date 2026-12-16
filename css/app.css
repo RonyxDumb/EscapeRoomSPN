@@ -193,3 +193,4 @@ code{font:13px ui-monospace,Menlo,monospace;background:var(--fill);padding:2px 6
 .read p{font-size:17px;line-height:1.5}
 .read h4{margin:8px 0 -4px;font-size:15px;font-weight:700;color:var(--blue);letter-spacing:-.01em}
 .ok-box small{display:block;margin-top:6px;color:var(--label2);font-size:14px}
+[hidden] { display: none !important; }

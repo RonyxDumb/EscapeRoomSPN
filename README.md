@@ -16,7 +16,7 @@
 **One phone per group.** The phones are not connected: each group follows its own route.
 
 1. Open the link, tap **Start** and write your **group name**.
-2. Read the **clue** and walk to the monument. The phone's **GPS** unlocks *We have arrived* when you are close (about 80 m).
+2. Read the **clue** and walk to the monument. The phone's **GPS** unlocks *We have arrived* when you are close (about 80 m). Too far? Tap **📍 Reach destination** to unlock the stage without walking.
 3. Read the **text** of the stage together (all the answers are in it – split it so everyone looks for one answer), then answer the **questions** one by one with **Check answer**.
 4. At the end you get your **result**: tap **Send on WhatsApp** (or **Save image**) and post it in the class group. The teacher announces the winners.
 

@@ -31,10 +31,12 @@ try {
     for (const s of data.stages) {
       if (s.lat !== undefined && !locked) {
         await p.waitForSelector('#arrBtn'); assert.ok(await p.isDisabled('#arrBtn')); await shot('3c-walk'); locked = true;
-        assert.equal(await p.locator('#demoBtn, #goBtn').count(), 0);
+        assert.ok(await p.isEnabled('#reachBtn'));
         assert.equal(await p.locator('.leaflet-control-layers').count(), 0);
       }
-      if (s.lat !== undefined) { await ctx.setGeolocation({ latitude: s.lat + 0.0002, longitude: s.lng }); await p.waitForSelector('#arrBtn:not([disabled])', { timeout: 20000 }); await p.click('#arrBtn'); }
+      if (s.id === 'cathedral') { await p.click('[data-v=map]'); await p.click('#reachChip'); }
+      else if (s.id === 'sanfrancesco') await p.click('#reachBtn');
+      else if (s.lat !== undefined) { await ctx.setGeolocation({ latitude: s.lat + 0.0002, longitude: s.lng }); await p.waitForSelector('#arrBtn:not([disabled])', { timeout: 20000 }); await p.click('#arrBtn'); }
       await p.waitForSelector('.read'); if (first) { await p.waitForTimeout(500); await shot('3b-text'); }
       await p.click('button:has-text("Go to the questions")');
       for (const q of s.questions) {

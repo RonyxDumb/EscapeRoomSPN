@@ -193,7 +193,7 @@ function mountGame() {
  $('#app').innerHTML = `<div class="gm view-${ui.view}" id="gm">
   <header class="top"><div class="brand"><img src="${LOGO}" alt=""><div><b>${esc(G.team)}</b><small id="hS"></small></div></div><div class="pill" id="tm">00:00</div><div class="pill pts" id="pts">0</div></header>
   <main class="main"><section class="pane pmap" id="pMap"><div id="map"></div>
-    <div class="mapbar"><span class="chip" id="gpsChip"></span><button class="chip" data-act="center">◎ Me</button><button class="chip" data-act="focus">🎯 Stage</button><a class="chip" id="dirBtn" target="_blank" rel="noopener">↗ Directions</a></div></section>
+    <div class="mapbar"><span class="chip" id="gpsChip"></span><button class="chip" data-act="center">◎ Me</button><button class="chip" data-act="focus">🎯 Stage</button><button class="chip" data-act="reach" id="reachChip">📍 Reach destination</button><a class="chip" id="dirBtn" target="_blank" rel="noopener">↗ Directions</a></div></section>
    <div class="side"><section class="pane pstage" id="pStage"></section></div></main>
   <nav class="nav"><button data-act="tab" data-v="stage">${icoPin}Stage</button><button data-act="tab" data-v="map">${icoMap}Map</button></nav></div>`;
  initMap(); startGps(); updateGame(); tick();
@@ -215,7 +215,7 @@ function renderStage() {
  const head = `<div class="row"><span class="kicker">STAGE ${idx + 1} OF ${n} · ${esc(st.c).toUpperCase()}</span><span class="tag ${arr ? 'on' : ''}">${!st.ll ? 'No walking' : arr ? 'On site' : 'On the way'}</span></div><h2>${esc(st.n)}</h2>`;
  let b;
  if (!arr) b = `<div class="card">${head}<div class="quote"><b>Clue</b>${esc(st.h)}</div></div>
-  <div class="card"><div class="row"><span class="mut">Distance</span><span class="dist" id="dist">–</span></div><button class="btn pri big" data-act="arrived" id="arrBtn">We have arrived</button><div class="note" id="arrNote"></div></div>`;
+  <div class="card"><div class="row"><span class="mut">Distance</span><span class="dist" id="dist">–</span></div><button class="btn pri big" data-act="arrived" id="arrBtn">We have arrived</button><div class="note" id="arrNote"></div><button class="btn plain" data-act="reach" id="reachBtn">📍 Reach destination</button></div>`;
  else {
   const k = qIdx(st), q = st.qs[k], key = qk(st, k), wo = G.wo[key] || [], worth = ptsFor(wo.length);
   const seg = `<div class="seg" role="tablist"><button class="${ui.tab !== 'q' ? 'on' : ''}" data-act="stab" data-t="text">📖 Text</button><button class="${ui.tab === 'q' ? 'on' : ''}" data-act="stab" data-t="q">❓ Question ${k + 1}/${st.qs.length}</button></div>`;
@@ -326,6 +326,7 @@ function updMapBar() {
  const c = $('#gpsChip'); if (!c) return;
  const m = { wait: 'Looking for GPS…', ok: 'GPS on', err: 'GPS off', na: 'No GPS', https: 'GPS needs HTTPS' };
  c.textContent = (ui.gps === 'ok' ? '● ' : '○ ') + m[ui.gps]; c.style.color = ui.gps === 'ok' ? 'var(--green)' : '';
+ const rc = $('#reachChip'), si = stageIdx(); if (rc) rc.hidden = !(si < STAGES.length && !isArrived(STAGES[si]));
  const dir = $('#dirBtn'), i = locIdx();
  if (dir && i >= 0) { const [la, ln] = STAGES[i].ll; dir.href = `https://www.google.com/maps/dir/?api=1&destination=${la},${ln}&travelmode=walking`; }
 }
@@ -347,6 +348,7 @@ function act(a, el) {
   case 'result': show('result'); break;
   case 'quit': if (confirm('End the game now? Your result will be final.')) { G.finishedAt = Date.now(); save(); show('result'); } break;
   case 'tab': ui.view = el.dataset.v; $('#gm').className = 'gm view-' + ui.view; if (map) { if (ui.view === 'map') setTimeout(() => { map.invalidateSize(); if (needFocus) focus(false); }, 60); else map.stop(); } break;
+  case 'reach': if (ui.view !== 'stage') act('tab', { dataset: { v: 'stage' } }); // falls through
   case 'arrived': { const st = STAGES[stageIdx()]; if (st) { G.arrived[st.id] = true; ui.tab = 'text'; save(); buzz(30); updateGame(); } break; }
   case 'stab': ui.tab = el.dataset.t; ui.sel = null; renderStage(); { const p = $('#pStage'); if (p) p.scrollTop = 0; } break;
   case 'pick': { ui.sel = parseInt(el.dataset.o); document.querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', b === el)); $('#checkBtn').disabled = false; buzz(10); break; }
